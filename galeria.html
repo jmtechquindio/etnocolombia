@@ -32,28 +32,24 @@
   <div class="container">
     <div class="grid" id="galeria-grid">
       <div class="card">
-        <div style="width:100%;height:200px;background:#e2e8f0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:0.85rem;">
-          Foto de tejido Wayuu
-        </div>
-        <p>Tejido tradicional Wayuu - La Guajira</p>
+        <img src="assets/images/hero-wayuu.jpg" alt="Tejido tradicional Wayuu en La Guajira" class="galeria-img-card">
+        <h3>Wayuu - La Guajira</h3>
+        <p>Mochila tejida tradicional con patrones geométricos.</p>
       </div>
       <div class="card">
-        <div style="width:100%;height:200px;background:#e2e8f0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:0.85rem;">
-          Sombrero vueltos Zenú
-        </div>
-        <p>Artesanía Zenú - Córdoba</p>
+        <img src="assets/images/zenu.jpg" alt="Sombrero vueltiao Zenú en caña flecha" class="galeria-img-card">
+        <h3>Zenú - Córdoba</h3>
+        <p>Artesanía en caña flecha y trenzado tradicional.</p>
       </div>
       <div class="card">
-        <div style="width:100%;height:200px;background:#e2e8f0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:0.85rem;">
-          Pintura corporal Emberá
-        </div>
-        <p>Emberá - Chocó</p>
+        <img src="assets/images/embera.jpg" alt="Collar okama y cestería Emberá del Chocó" class="galeria-img-card">
+        <h3>Emberá - Chocó</h3>
+        <p>Okama en chaquiras y cestería del bosque húmedo.</p>
       </div>
       <div class="card">
-        <div style="width:100%;height:200px;background:#e2e8f0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:0.85rem;">
-          Mochila Wayuu
-        </div>
-        <p>Tejido tradicional - La Guajira</p>
+        <img src="assets/images/arhuaco.jpg" alt="Mochila Arhuaca en la Sierra Nevada de Santa Marta" class="galeria-img-card">
+        <h3>Arhuaco - Sierra Nevada</h3>
+        <p>Mochila de lana natural tejida en la Sierra Nevada de Santa Marta.</p>
       </div>
     </div>
   </div>
@@ -74,108 +70,36 @@
   </div>
 </footer>
 
-<div id="chat-widget" style="position:fixed;bottom:20px;right:20px;width:380px;height:520px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.2);z-index:9999;font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;">
-  <div style="background:linear-gradient(135deg,#065f46 0%,#047857 100%);color:white;padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="toggleChat()">
-    <div style="width:8px;height:8px;background:#10b981;border-radius:50%;animation:pulse 2s infinite;"></div>
-    <strong style="font-size:0.95rem;">Etnocolombia Asistente</strong>
-    <span style="margin-left:auto;font-size:0.75rem;opacity:0.9;">IA Gratis</span>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(0deg);transition:transform 0.3s;" id="chat-icon"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v9zM7 11l5 5m0 0l-5-5m5 5V3"></path></svg>
+<div id="chat-widget" aria-hidden="true">
+  <div class="chat-header">
+    <div class="chat-status-dot"></div>
+    <span class="chat-header-title">Etnocolombia Asistente</span>
+    <span class="chat-header-badge">IA Gratis</span>
+    <button type="button" class="chat-minimize-btn" onclick="minimizarChat()" title="Minimizar chat" aria-label="Minimizar chat">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    </button>
   </div>
-  <div id="chat-body" style="display:none;flex-direction:column;height:100%;">
-    <div style="background:#f1f5f9;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <div style="width:8px;height:8px;background:#10b981;border-radius:50%;"></div>
-        <span style="font-size:0.85rem;font-weight:600;color:#0f172a;">Asistente Etnocolombia</span>
-      </div>
-      <button onclick="limpiarChat()" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:0.8rem;">Nueva conversación</button>
-    </div>
-    <div id="chat-mensajes" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:#ffffff;">
-      <div style="background:#f1f5f9;padding:10px 14px;border-radius:12px;border-top-right-radius:2px;color:#475569;font-size:0.9rem;max-width:85%;align-self:flex-start;">
-        ¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre la galería o cualquier cosa relacionada.
-      </div>
-    </div>
-    <div style="padding:12px 16px;border-top:1px solid #e2e8f0;display:flex;gap:8px;background:#ffffff;">
-      <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." style="flex:1;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.9rem;outline:none;">
-      <button id="btn-enviar" onclick="enviarMensaje()" style="background:#065f46;color:white;border:none;border-radius:8px;width:44px;height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-      </button>
+  <div class="chat-subheader">
+    <span>Asistente Etnocolombia</span>
+    <button type="button" class="chat-clear-btn" onclick="limpiarChat()">Nueva conversación</button>
+  </div>
+  <div id="chat-mensajes">
+    <div class="mensaje-asistente">
+      ¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre la galería o cualquier cosa relacionada.
     </div>
   </div>
-
-  <div id="chat-fab" style="position:fixed;bottom:24px;right:24px;width:56px;height:56px;background:#065f46;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(6,95,70,0.4);z-index:9998;" onclick="toggleChat()" title="Abrir chat">
-    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v9zM7 11l5 5m0 0l-5-5m5 5V3"></path></svg>
+  <div class="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+    <button type="button" id="btn-enviar" onclick="enviarMensaje()" title="Enviar mensaje" aria-label="Enviar mensaje">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+    </button>
   </div>
 </div>
 
-<style>
-.mensaje-usuario{background:#065f46;color:white;padding:10px 14px;border-radius:12px;border-bottom-right-radius:2px;max-width:85%;align-self:flex-end;font-size:0.9rem;line-height:1.4}
-.mensaje-asistente{background:#f1f5f9;color:#0f172a;padding:10px 14px;border-radius:12px;border-top-left-radius:2px;max-width:85%;align-self:flex-start;font-size:0.9rem;line-height:1.4}
-.estado-typing{font-size:0.8rem;color:#64748b;font-style:italic;padding:8px 14px;align-self:flex-start}
-</style>
+<button type="button" id="chat-fab" onclick="abrirChat()" title="Abrir chat" aria-label="Abrir chat">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+</button>
+
 <script src="assets/js/chat.js"></script>
-<script>
-function toggleChat() {
-  const body = document.getElementById('chat-body');
-  const fab = document.getElementById('chat-fab');
-  const icon = document.getElementById('chat-icon');
-  if (body.style.display === 'none') {
-    body.style.display = 'flex';
-    fab.style.display = 'none';
-    icon.style.transform = 'rotate(90deg)';
-    document.getElementById('chat-input').focus();
-  } else {
-    body.style.display = 'none';
-    fab.style.display = 'flex';
-    icon.style.transform = 'rotate(0deg)';
-  }
-}
-async function enviarMensaje() {
-  const input = document.getElementById('chat-input');
-  const texto = input.value.trim();
-  if (!texto) return;
-  agregarMensaje(texto, 'usuario');
-  input.value = '';
-  const estado = document.createElement('div');
-  estado.className = 'estado-typing';
-  estado.id = 'estado-typing';
-  estado.textContent = 'Escribiendo...';
-  document.getElementById('chat-mensajes').appendChild(estado);
-  document.getElementById('chat-mensajes').scrollTop = document.getElementById('chat-mensajes').scrollHeight;
-  try {
-    const respuesta = await fetch('http://localhost:8000/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'ollama',
-        messages: [
-          { role: 'system', content: 'Eres un asistente experto en Etnocolombia: pueblos étnicos de Colombia, poblamiento temprano, Hombre de Tequendama, pictogramas de Chiribiquete, lenguas indígenas, saberes tradicionales, arqueología y cultura. Responde en español de forma clara, respetuosa y concisa.' },
-          { role: 'user', content: texto }
-        ],
-        temperature: 0.7
-      }),
-    });
-    if (!respuesta.ok) throw new Error('Error del servidor: ' + respuesta.status);
-    const data = await respuesta.json();
-    const textoRespuesta = data.choices[0].message.content || 'Lo siento, no pude generar una respuesta.';
-    document.getElementById('estado-typing').remove();
-    agregarMensaje(textoRespuesta, 'asistente');
-  } catch (e) {
-    document.getElementById('estado-typing').remove();
-    agregarMensaje('No pude conectar con el servidor. Asegúrate de que FreeLLMAPI esté corriendo en localhost:8000.', 'asistente');
-  }
-}
-function agregarMensaje(texto, tipo) {
-  const contenedor = document.getElementById('chat-mensajes');
-  const div = document.createElement('div');
-  div.className = tipo === 'usuario' ? 'mensaje-usuario' : 'mensaje-asistente';
-  div.textContent = texto;
-  contenedor.appendChild(div);
-  contenedor.scrollTop = contenedor.scrollHeight;
-}
-function limpiarChat() {
-  const contenedor = document.getElementById('chat-mensajes');
-  contenedor.innerHTML = '<div style="background:#f1f5f9;padding:10px 14px;border-radius:12px;border-top-right-radius:2px;color:#475569;font-size:0.9rem;max-width:85%;align-self:flex-start;">¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre la galería o cualquier cosa relacionada.</div>';
-}
-</script>
 </body>
 </html>

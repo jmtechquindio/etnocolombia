@@ -4,31 +4,44 @@
 
 const CHAT_API_URL = 'http://localhost:8000/v1/chat/completions';
 
-let chatAbierto = false;
+function abrirChat() {
+  const widget = document.getElementById('chat-widget');
+  const fab = document.getElementById('chat-fab');
+  const input = document.getElementById('chat-input');
+  if (!widget) return;
+
+  widget.classList.add('chat-abierto');
+  widget.setAttribute('aria-hidden', 'false');
+  if (fab) fab.classList.add('chat-fab-oculto');
+  if (input) setTimeout(() => input.focus(), 50);
+}
+
+function minimizarChat() {
+  const widget = document.getElementById('chat-widget');
+  const fab = document.getElementById('chat-fab');
+  if (!widget) return;
+
+  widget.classList.remove('chat-abierto');
+  widget.setAttribute('aria-hidden', 'true');
+  if (fab) fab.classList.remove('chat-fab-oculto');
+}
 
 function toggleChat() {
-  const body = document.getElementById('chat-body');
-  const fab = document.getElementById('chat-fab');
-  const icon = document.getElementById('chat-icon');
+  const widget = document.getElementById('chat-widget');
+  if (!widget) return;
 
-  if (!body) return;
-
-  if (body.style.display === 'none') {
-    body.style.display = 'flex';
-    if (fab) fab.style.display = 'none';
-    if (icon) icon.style.transform = 'rotate(90deg)';
-    document.getElementById('chat-input').focus();
-    chatAbierto = true;
+  if (widget.classList.contains('chat-abierto')) {
+    minimizarChat();
   } else {
-    body.style.display = 'none';
-    if (fab) fab.style.display = 'flex';
-    if (icon) icon.style.transform = 'rotate(0deg)';
-    chatAbierto = false;
+    abrirChat();
   }
 }
 
 async function enviarMensaje() {
   const input = document.getElementById('chat-input');
+  const mensajes = document.getElementById('chat-mensajes');
+  if (!input || !mensajes) return;
+
   const texto = input.value.trim();
   if (!texto) return;
 
@@ -39,19 +52,20 @@ async function enviarMensaje() {
   estado.className = 'estado-typing';
   estado.id = 'estado-typing';
   estado.textContent = 'Escribiendo...';
-  document.getElementById('chat-mensajes').appendChild(estado);
-  document.getElementById('chat-mensajes').scrollTop = document.getElementById('chat-mensajes').scrollHeight;
+  mensajes.appendChild(estado);
+  mensajes.scrollTop = mensajes.scrollHeight;
 
   try {
     const respuesta = await fetch(CHAT_API_URL, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: 'ollama',
         messages: [
-          { role: 'system', content: 'Eres un asistente experto en Etnocolombia: pueblos étnicos de Colombia, poblamiento temprano, Hombre de Tequendama, pictogramas de Chiribiquete, lenguas indígenas, saberes tradicionales, arqueología y cultura. Responde en español de forma clara, respetuosa y concisa. Si no sabes algo con certeza, di que no lo sabes. No inventes datos arqueológicos ni históricos.' },
+          {
+            role: 'system',
+            content: 'Eres un asistente experto en Etnocolombia: pueblos étnicos de Colombia, poblamiento temprano, Hombre de Tequendama, pictogramas de Chiribiquete, lenguas indígenas, saberes tradicionales, arqueología y cultura. Responde en español de forma clara, respetuosa y concisa. Si no sabes algo con certeza, di que no lo sabes. No inventes datos arqueológicos ni históricos.'
+          },
           { role: 'user', content: texto }
         ],
         temperature: 0.7
@@ -61,13 +75,13 @@ async function enviarMensaje() {
     if (!respuesta.ok) throw new Error('Error del servidor: ' + respuesta.status);
 
     const data = await respuesta.json();
-    const textoRespuesta = data.choices[0].message.content || 'Lo siento, no pude generar una respuesta.';
+    const textoRespuesta = data.choices?.[0]?.message?.content || 'Lo siento, no pude generar una respuesta.';
 
-    document.getElementById('estado-typing').remove();
+    document.getElementById('estado-typing')?.remove();
     agregarMensaje(textoRespuesta, 'asistente');
   } catch (e) {
-    document.getElementById('estado-typing').remove();
-    agregarMensaje('No pude conectar con el servidor. Asegúrate de que FreeLLMAPI esté corriendo en http://localhost:8000 o configura la URL correcta en chat.js.', 'asistente');
+    document.getElementById('estado-typing')?.remove();
+    agregarMensaje('No pude conectar con el servidor de IA en este momento. Asegúrate de que FreeLLMAPI esté corriendo en http://localhost:8000 o configura la URL correcta en assets/js/chat.js.', 'asistente');
   }
 }
 
@@ -86,19 +100,26 @@ function limpiarChat() {
   const contenedor = document.getElementById('chat-mensajes');
   if (!contenedor) return;
   contenedor.innerHTML = `
-    <div style="background:#f1f5f9;padding:10px 14px;border-radius:12px;border-top-right-radius:2px;color:#475569;font-size:0.9rem;max-width:85%;align-self:flex-start;">
+    <div class="mensaje-asistente">
       ¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre pueblos étnicos, poblamiento temprano, Hombre de Tequendama, pictogramas de Chiribiquete, lenguas indígenas, saberes tradicionales, arqueología y cultura.
     </div>
   `;
 }
 
-// Inicializar eventos cuando el DOM esté listo
 document.addEventListener('DOMContentLoaded', () => {
-  const btnEnviar = document.getElementById('btn-enviar');
   const input = document.getElementById('chat-input');
-  const btnAbrir = document.getElementById('chat-fab');
+  if (input) {
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        enviarMensaje();
+      }
+    });
+  }
 
-  if (btnEnviar) btnEnviar.addEventListener('click', enviarMensaje);
-  if (input) input.addEventListener('keypress', (e) => { if (e.key === 'Enter') enviarMensaje(); });
-  if (btnAbrir) btnAbrir.addEventListener('click', toggleChat);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      minimizarChat();
+    }
+  });
 });
