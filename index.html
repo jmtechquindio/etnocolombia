@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etnocolombia - Pueblos Étnicos de Colombia</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header>
+  <div class="nav-container">
+    <div class="logo"><div class="logo-icon">E</div><span>Etnocolombia</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="poblamiento.html">Poblamiento Temprano</a></li>
+        <li><a href="mitos-leyendas.html">Mitos y Leyendas</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="galeria.html">Galería</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="badge">🌿 Pueblos Étnicos de Colombia</span>
+    <h1>Voces de la Tierra</h1>
+    <p>Conoce las historias, saberes y tradiciones de los pueblos indígenas, afrocolombianos y raizales que habitan nuestro territorio.</p>
+    <div class="hero-actions">
+      <a href="poblamiento.html" class="btn-primary">Explorar Poblamiento</a>
+      <a href="mitos-leyendas.html" class="btn-secondary">Leer Leyendas</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-image-wrapper">
+      <img src="assets/images/hero-wayuu.jpg" alt="Tejedora wayuu en La Guajira" class="hero-img hero-img-main">
+      <div class="image-caption">Wayuu - La Guajira</div>
+    </div>
+    <div class="gallery-side">
+      <div class="gallery-item">
+        <img src="assets/images/zenu.jpg" alt="Zenú - Caña flecha" class="gallery-img">
+        <div class="gallery-caption">Zenú - Caña flecha</div>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/images/embera.jpg" alt="Emberá - Danza del Chocó" class="gallery-img">
+        <div class="gallery-caption">Emberá - Chocó</div>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/images/arhuaco.jpg" alt="Arhuaco - Sierra Nevada" class="gallery-img">
+        <div class="gallery-caption">Arhuaco - Sierra Nevada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="container">
+    <h2>¿Qué es Etnocolombia?</h2>
+    <p>Somos una plataforma dedicada a documentar, preservar y difundir el conocimiento de los pueblos étnicos de Colombia: sus lenguas, saberes, tradiciones y territorios.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>🏛️ Poblamiento Temprano</h3>
+        <p>Desde el Hombre de Tequendama hasta los pictogramas de Chiribiquete, documentamos los hallazgos más antiguos de Colombia.</p>
+      </div>
+      <div class="card">
+        <h3>🧠 Pueblos Étnicos</h3>
+        <p>Pueblos indígenas, afrocolombianos, raizales y palenqueros. Sus lenguas, saberes y territorios.</p>
+      </div>
+      <div class="card">
+        <h3>📚 Blog y Noticias</h3>
+        <p>Artículos, investigaciones recientes y reflexiones sobre la cultura material e inmaterial de Colombia.</p>
+      </div>
+      <div class="card">
+        <h3>🎬 Videos Semanales</h3>
+        <p>Contenido audiovisual programado sobre temas específicos de nuestra herencia cultural.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="container">
+    <h2>💬 Asistente de Etnocolombia</h2>
+    <p>Pregúntale a nuestro asistente sobre cualquier tema relacionado con pueblos étnicos, poblamiento temprano, mitos y leyendas.</p>
+
+    <div id="chat-widget" style="
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 380px;
+      height: 520px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+      z-index: 9999;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    ">
+      <div style="background:linear-gradient(135deg,#065f46 0%,#047857 100%);color:white;padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="toggleChat()">
+        <div style="width:8px;height:8px;background:#10b981;border-radius:50%;animation:pulse 2s infinite;"></div>
+        <strong style="font-size:0.95rem;">Etnocolombia Asistente</strong>
+        <span style="margin-left:auto;font-size:0.75rem;opacity:0.9;">IA Gratis</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(0deg);transition:transform 0.3s;" id="chat-icon"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v9zM7 11l5 5m0 0l-5-5m5 5V3"></path></svg>
+      </div>
+      <div id="chat-body" style="display:none;flex-direction:column;height:100%;">
+        <div style="background:#f1f5f9;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:8px;height:8px;background:#10b981;border-radius:50%;"></div>
+            <span style="font-size:0.85rem;font-weight:600;color:#0f172a;">Asistente Etnocolombia</span>
+          </div>
+          <button onclick="limpiarChat()" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:0.8rem;">Nueva conversación</button>
+        </div>
+        <div id="chat-mensajes" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:#ffffff;">
+          <div style="background:#f1f5f9;padding:10px 14px;border-radius:12px;border-top-right-radius:2px;color:#475569;font-size:0.9rem;max-width:85%;align-self:flex-start;">
+            ¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre pueblos étnicos, poblamiento temprano, Tequendama, Chiribiquete, lenguas, saberes tradicionales o cualquier cosa relacionada.
+          </div>
+        </div>
+        <div style="padding:12px 16px;border-top:1px solid #e2e8f0;display:flex;gap:8px;background:#ffffff;">
+          <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." style="flex:1;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.9rem;outline:none;">
+          <button id="btn-enviar" onclick="enviarMensaje()" style="background:#065f46;color:white;border:none;border-radius:8px;width:44px;height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="chat-fab" style="position:fixed;bottom:24px;right:24px;width:56px;height:56px;background:#065f46;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(6,95,70,0.4);z-index:9998;" onclick="toggleChat()" title="Abrir chat">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v9zM7 11l5 5m0 0l-5-5m5 5V3"></path></svg>
+      </div>
+    </div>
+
+    <style>
+      .mensaje-usuario{background:#065f46;color:white;padding:10px 14px;border-radius:12px;border-bottom-right-radius:2px;max-width:85%;align-self:flex-end;font-size:0.9rem;line-height:1.4}
+      .mensaje-asistente{background:#f1f5f9;color:#0f172a;padding:10px 14px;border-radius:12px;border-top-left-radius:2px;max-width:85%;align-self:flex-start;font-size:0.9rem;line-height:1.4}
+      .estado-typing{font-size:0.8rem;color:#64748b;font-style:italic;padding:8px 14px;align-self:flex-start}
+    </style>
+
+    <script>
+      function toggleChat() {
+        const body = document.getElementById('chat-body');
+        const fab = document.getElementById('chat-fab');
+        const icon = document.getElementById('chat-icon');
+        if (body.style.display === 'none') {
+          body.style.display = 'flex';
+          fab.style.display = 'none';
+          icon.style.transform = 'rotate(90deg)';
+          document.getElementById('chat-input').focus();
+        } else {
+          body.style.display = 'none';
+          fab.style.display = 'flex';
+          icon.style.transform = 'rotate(0deg)';
+        }
+      }
+      async function enviarMensaje() {
+        const input = document.getElementById('chat-input');
+        const texto = input.value.trim();
+        if (!texto) return;
+        agregarMensaje(texto, 'usuario');
+        input.value = '';
+        const estado = document.createElement('div');
+        estado.className = 'estado-typing';
+        estado.id = 'estado-typing';
+        estado.textContent = 'Escribiendo...';
+        document.getElementById('chat-mensajes').appendChild(estado);
+        document.getElementById('chat-mensajes').scrollTop = document.getElementById('chat-mensajes').scrollHeight;
+        try {
+          const respuesta = await fetch('http://localhost:8000/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: 'ollama',
+              messages: [
+                { role: 'system', content: 'Eres un asistente experto en Etnocolombia: pueblos étnicos de Colombia, poblamiento temprano, Hombre de Tequendama, pictogramas de Chiribiquete, lenguas indígenas, saberes tradicionales, arqueología y cultura. Responde en español de forma clara, respetuosa y concisa.' },
+                { role: 'user', content: texto }
+              ],
+              temperature: 0.7
+            }),
+          });
+          if (!respuesta.ok) throw new Error('Error del servidor: ' + respuesta.status);
+          const data = await respuesta.json();
+          const textoRespuesta = data.choices[0].message.content || 'Lo siento, no pude generar una respuesta.';
+          document.getElementById('estado-typing').remove();
+          agregarMensaje(textoRespuesta, 'asistente');
+        } catch (e) {
+          document.getElementById('estado-typing').remove();
+          agregarMensaje('No pude conectar con el servidor. Asegúrate de que FreeLLMAPI esté corriendo en localhost:8000.', 'asistente');
+        }
+      }
+      function agregarMensaje(texto, tipo) {
+        const contenedor = document.getElementById('chat-mensajes');
+        const div = document.createElement('div');
+        div.className = tipo === 'usuario' ? 'mensaje-usuario' : 'mensaje-asistente';
+        div.textContent = texto;
+        contenedor.appendChild(div);
+        contenedor.scrollTop = contenedor.scrollHeight;
+      }
+      function limpiarChat() {
+        const contenedor = document.getElementById('chat-mensajes');
+        contenedor.innerHTML = '<div style="background:#f1f5f9;padding:10px 14px;border-radius:12px;border-top-right-radius:2px;color:#475569;font-size:0.9rem;max-width:85%;align-self:flex-start;">¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre pueblos étnicos, poblamiento temprano, Tequendama, Chiribiquete, lenguas, saberes tradicionales o cualquier cosa relacionada.</div>';
+      }
+    </script>
+  </section>
+
+  <section class="seccion">
+    <div class="container">
+      <h2>📜 Mitos y Leyendas</h2>
+      <p>Relatos tradicionales de los pueblos étnicos de Colombia. Cada uno lleva etiquetas que indican su tipo de conocimiento y nivel de verificación.</p>
+      <div class="grid" id="mitos-grid">
+        <!-- Se llena con JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="grid">
+        <div>
+          <h4>Etnocolombia</h4>
+          <p>Registro de pueblos étnicos de Colombia.</p>
+        </div>
+        <div>
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="poblamiento.html">Poblamiento</a></li>
+            <li><a href="mitos-leyendas.html">Mitos y Leyendas</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li>contacto@etnocolombia.co</li>
+            <li>Bogotá, Colombia</li>
+          </ul>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:2rem; font-size:0.8rem; color:#94a3b8;">
+        © 2027 Etnocolombia - Todo el contenido es de carácter educativo y cultural.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const contenedor = document.getElementById('mitos-grid');
+      if (!contenedor) return;
+      const mitos = [
+        {
+          nombre: 'El Mohán',
+          pueblo: 'Pueblos ribereños del Magdalena',
+          tipo: 'mito_o_leyenda',
+          verificacion: 'no_verificado',
+          confianza: 'bajo',
+          descripcion: 'Espíritu guardián de los ríos, descrito como un hombre anciano de pelo largo y barba que habita en cuevas bajo el agua.',
+          fuente: 'Tradición oral de comunidades ribereñas del Magdalena y Cauca'
+        },
+        {
+          nombre: 'La Madremonte',
+          pueblo: 'Pueblos andinos y amazónicos',
+          tipo: 'tradicion_oral',
+          verificacion: 'no_verificado',
+          confianza: 'medio',
+          descripcion: 'Guardián de los bosques y la naturaleza. Se dice que castiga a quienes talan árboles sin permiso.',
+          fuente: 'Tradición oral de comunidades andinas y amazónicas'
+        },
+        {
+          nombre: 'El Hombre Caimán',
+          pueblo: 'Pueblos de la zona de Plato, Magdalena',
+          tipo: 'mito_o_leyenda',
+          verificacion: 'no_verificado',
+          confianza: 'medio',
+          descripcion: 'Hombre que se transformaba en caimán para espiarse a mujeres bañándose en el río.',
+          fuente: 'Tradición oral de la región de Plato, Magdalena'
+        },
+        {
+          nombre: 'La Llorona',
+          pueblo: 'Diversas regiones de Colombia',
+          tipo: 'tradicion_oral',
+          verificacion: 'no_verificado',
+          confianza: 'medio',
+          descripcion: 'Mujer que llora por sus hijos perdidos. Aparece cerca de cuerpos de agua durante la noche.',
+          fuente: 'Tradición oral generalizada'
+        }
+      ];
+      contenedor.innerHTML = mitos.map(m => `
+        <div class="card">
+          <h3>${m.nombre}</h3>
+          <p><strong>Pueblo:</strong> ${m.pueblo}</p>
+          <p>${m.descripcion}</p>
+          <div style="margin-top:1rem;display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="badge" style="background:${m.verificacion === 'verificado' ? '#16a34a' : m.verificacion === 'en_estudio' ? '#ca8a04' : '#64748b'};color:white;padding:4px 8px;border-radius:4px;font-size:0.75rem;">${m.verificacion}</span>
+            <span class="badge" style="background:${m.tipo === 'hecho_documentado' ? '#0ea5e9' : m.tipo === 'tradicion_oral' ? '#818cf8' : '#a855f7'};color:white;padding:4px 8px;border-radius:4px;font-size:0.75rem;">${m.tipo.replace('_', ' ')}</span>
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

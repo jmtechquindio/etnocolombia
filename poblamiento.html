@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poblamiento Temprano - Etnocolombia</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header>
+  <div class="nav-container">
+    <div class="logo"><div class="logo-icon">E</div><span>Etnocolombia</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="poblamiento.html" style="color:#065f46;">Poblamiento Temprano</a></li>
+        <li><a href="mitos-leyendas.html">Mitos y Leyendas</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="galeria.html">Galería</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="background:linear-gradient(135deg,#065f46 0%,#047857 100%);color:white;padding:3rem 2rem;text-align:center;">
+  <h1>Poblamiento Temprano</h1>
+  <p>Hombre de Tequendama, pictogramas de Chiribiquete y los primeros habitantes de Colombia</p>
+</section>
+
+<section class="seccion">
+  <h2>Hallazgos Arqueológicos</h2>
+  <div class="grid" id="hallazgos-grid">
+    <div class="card">
+      <h3>Hombre de Tequendama</h3>
+      <p><strong>Sitio:</strong> Abrigo de Tequendama, Cundinamarca</p>
+      <p><strong>Antigüedad:</strong> ~11,000 años AP</p>
+      <p><strong>Evidencia:</strong> Osamenta</p>
+      <span class="badge" style="background:#16a34a;color:white;padding:4px 8px;border-radius:4px;font-size:0.75rem;">Verificado</span>
+    </div>
+    <div class="card">
+      <h3>Pictogramas de Chiribiquete</h3>
+      <p><strong>Sitio:</strong> Parque Nacional Natural Serranía de Chiribiquete, Guaviare</p>
+      <p><strong>Antigüedad:</strong> ~20,000 años AP</p>
+      <p><strong>Evidencia:</strong> Pictograma</p>
+      <span class="badge" style="background:#ca8a04;color:white;padding:4px 8px;border-radius:4px;font-size:0.75rem;">En estudio</span>
+    </div>
+    <div class="card">
+      <h3>Higuerón 1</h3>
+      <p><strong>Sitio:</strong> Higuerón, Antioquia</p>
+      <p><strong>Antigüedad:</strong> ~12,000 años AP</p>
+      <p><strong>Evidencia:</strong> Osamenta</p>
+      <span class="badge" style="background:#16a34a;color:white;padding:4px 8px;border-radius:4px;font-size:0.75rem;">Verificado</span>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <h2>Mapa Cronológico</h2>
+  <div class="grid" id="cronolinea">
+    <div class="card">
+      <h3>20,000 años AP</h3>
+      <p>Pictogramas de Chiribiquete - Guaviare</p>
+      <p>Pinturas rupestres que podrían ser de las más antiguas de América.</p>
+    </div>
+    <div class="card">
+      <h3>12,000 años AP</h3>
+      <p>Higuerón 1 - Antioquia</p>
+      <p>Restos humanos asociados a contexto precerámico en el Valle de Aburrá.</p>
+    </div>
+    <div class="card">
+      <h3>11,000 años AP</h3>
+      <p>Hombre de Tequendama - Cundinamarca</p>
+      <p>Uno de los hallazgos humanos más antiguos de Colombia.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="grid">
+      <div><h4>Etnocolombia</h4><p>Registro de pueblos étnicos de Colombia.</p></div>
+      <div><h4>Enlaces</h4><ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul></div>
+    </div>
+    <div style="text-align:center; margin-top:2rem; font-size:0.8rem; color:#94a3b8;">© 2027 Etnocolombia</div>
+  </div>
+</footer>
+
+<div id="chat-widget" style="position:fixed;bottom:20px;right:20px;width:380px;height:520px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.2);z-index:9999;font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;">
+  <div style="background:linear-gradient(135deg,#065f46 0%,#047857 100%);color:white;padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="toggleChat()">
+    <div style="width:8px;height:8px;background:#10b981;border-radius:50%;animation:pulse 2s infinite;"></div>
+    <strong style="font-size:0.95rem;">Etnocolombia Asistente</strong>
+    <span style="margin-left:auto;font-size:0.75rem;opacity:0.9;">IA Gratis</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(0deg);transition:transform 0.3s;" id="chat-icon"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v9zM7 11l5 5m0 0l-5-5m5 5V3"></path></svg>
+  </div>
+  <div id="chat-body" style="display:none;flex-direction:column;height:100%;">
+    <div style="background:#f1f5f9;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="width:8px;height:8px;background:#10b981;border-radius:50%;"></div>
+        <span style="font-size:0.85rem;font-weight:600;color:#0f172a;">Asistente Etnocolombia</span>
+      </div>
+      <button onclick="limpiarChat()" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:0.8rem;">Nueva conversación</button>
+    </div>
+    <div id="chat-mensajes" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:#ffffff;">
+      <div style="background:#f1f5f9;padding:10px 14px;border-radius:12px;border-top-right-radius:2px;color:#475569;font-size:0.9rem;max-width:85%;align-self:flex-start;">
+        ¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre el poblamiento temprano, Tequendama, Chiribiquete, y los primeros habitantes de Colombia.
+      </div>
+    </div>
+    <div style="padding:12px 16px;border-top:1px solid #e2e8f0;display:flex;gap:8px;background:#ffffff;">
+      <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." style="flex:1;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.9rem;outline:none;">
+      <button id="btn-enviar" onclick="enviarMensaje()" style="background:#065f46;color:white;border:none;border-radius:8px;width:44px;height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+    </div>
+  </div>
+  <div id="chat-fab" style="position:fixed;bottom:24px;right:24px;width:56px;height:56px;background:#065f46;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(6,95,70,0.4);z-index:9998;" onclick="toggleChat()" title="Abrir chat">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v9zM7 11l5 5m0 0l-5-5m5 5V3"></path></svg>
+  </div>
+</div>
+
+<style>
+.mensaje-usuario{background:#065f46;color:white;padding:10px 14px;border-radius:12px;border-bottom-right-radius:2px;max-width:85%;align-self:flex-end;font-size:0.9rem;line-height:1.4}
+.mensaje-asistente{background:#f1f5f9;color:#0f172a;padding:10px 14px;border-radius:12px;border-top-left-radius:2px;max-width:85%;align-self:flex-start;font-size:0.9rem;line-height:1.4}
+.estado-typing{font-size:0.8rem;color:#64748b;font-style:italic;padding:8px 14px;align-self:flex-start}
+</style>
+<script src="assets/js/chat.js"></script>
+<script>
+function toggleChat() {
+  const body = document.getElementById('chat-body');
+  const fab = document.getElementById('chat-fab');
+  const icon = document.getElementById('chat-icon');
+  if (body.style.display === 'none') {
+    body.style.display = 'flex';
+    fab.style.display = 'none';
+    icon.style.transform = 'rotate(90deg)';
+    document.getElementById('chat-input').focus();
+  } else {
+    body.style.display = 'none';
+    fab.style.display = 'flex';
+    icon.style.transform = 'rotate(0deg)';
+  }
+}
+async function enviarMensaje() {
+  const input = document.getElementById('chat-input');
+  const texto = input.value.trim();
+  if (!texto) return;
+  agregarMensaje(texto, 'usuario');
+  input.value = '';
+  const estado = document.createElement('div');
+  estado.className = 'estado-typing';
+  estado.id = 'estado-typing';
+  estado.textContent = 'Escribiendo...';
+  document.getElementById('chat-mensajes').appendChild(estado);
+  document.getElementById('chat-mensajes').scrollTop = document.getElementById('chat-mensajes').scrollHeight;
+  try {
+    const respuesta = await fetch('http://localhost:8000/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'ollama',
+        messages: [
+          { role: 'system', content: 'Eres un asistente experto en Etnocolombia: pueblos étnicos de Colombia, poblamiento temprano, Hombre de Tequendama, pictogramas de Chiribiquete, lenguas indígenas, saberes tradicionales, arqueología y cultura. Responde en español de forma clara, respetuosa y concisa.' },
+          { role: 'user', content: texto }
+        ],
+        temperature: 0.7
+      }),
+    });
+    if (!respuesta.ok) throw new Error('Error del servidor: ' + respuesta.status);
+    const data = await respuesta.json();
+    const textoRespuesta = data.choices[0].message.content || 'Lo siento, no pude generar una respuesta.';
+    document.getElementById('estado-typing').remove();
+    agregarMensaje(textoRespuesta, 'asistente');
+  } catch (e) {
+    document.getElementById('estado-typing').remove();
+    agregarMensaje('No pude conectar con el servidor. Asegúrate de que FreeLLMAPI esté corriendo en localhost:8000.', 'asistente');
+  }
+}
+function agregarMensaje(texto, tipo) {
+  const contenedor = document.getElementById('chat-mensajes');
+  const div = document.createElement('div');
+  div.className = tipo === 'usuario' ? 'mensaje-usuario' : 'mensaje-asistente';
+  div.textContent = texto;
+  contenedor.appendChild(div);
+  contenedor.scrollTop = contenedor.scrollHeight;
+}
+function limpiarChat() {
+  const contenedor = document.getElementById('chat-mensajes');
+  contenedor.innerHTML = '<div style="background:#f1f5f9;padding:10px 14px;border-radius:12px;border-top-right-radius:2px;color:#475569;font-size:0.9rem;max-width:85%;align-self:flex-start;">¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre el poblamiento temprano, Tequendama, Chiribiquete, y los primeros habitantes de Colombia.</div>';
+}
+</script>
+</body>
+</html>
