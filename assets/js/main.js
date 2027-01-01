@@ -1,5 +1,5 @@
-// Etnocolombia - Sitio Web Principal y Fuente Universal
-// Carga dinámica desde assets/data/etnocolombia-conocimiento.json
+// Etnocolombia - Sitio Web Principal
+// Carga dinámica desde la base interna assets/data/etnocolombia-conocimiento.json
 
 let CONOCIMIENTO_CACHE = null;
 
@@ -20,6 +20,11 @@ const ENTRADAS_BLOG = [
     titulo: 'El Hombre de Tequendama y El Abra: primeros pobladores',
     fecha: '2026-01-10',
     resumen: 'Análisis de los abrigos rocosos de la Sabana de Bogotá (~11.000 a ~12.400 años AP) investigados por Gonzalo Correal y Thomas van der Hammen.'
+  },
+  {
+    titulo: 'San Jacinto 1, Puerto Hormiga y Monsú: cerámica temprana',
+    fecha: '2026-01-08',
+    resumen: 'Evidencias de la alfarería más antigua de Colombia en el Caribe (~4.800 a ~8.000 años AP) documentadas por el ICANH y Banrep.'
   },
   {
     titulo: 'Pinturas de Chiribiquete y La Lindosa: ¿qué dicen las dataciones?',
@@ -67,25 +72,84 @@ function renderHallazgos(data) {
   }).join('');
 }
 
-function renderMitos(data) {
+function crearTarjetaMito(m) {
+  const est = badgeEstado(m.verificacion);
+  const tip = badgeTipo(m.tipo);
+  return `
+    <article class="card">
+      <h3>${m.nombre}</h3>
+      <p><strong>Etnia:</strong> ${m.etnia} · <strong>Región:</strong> ${m.region}</p>
+      <p><strong>Contexto:</strong> ${m.pueblo}</p>
+      <p>${m.descripcion}</p>
+      <div class="card-badges">
+        <span class="badge badge-region">${m.region}</span>
+        <span class="badge ${tip.clase}">${tip.texto}</span>
+        <span class="badge ${est.clase}">${est.texto}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderMitosHome(data) {
   const contenedor = document.getElementById('mitos-grid');
   if (!contenedor || !data?.mitos_y_tradicion_oral) return;
+  const destacados = data.mitos_y_tradicion_oral.slice(0, 4);
+  contenedor.innerHTML = destacados.map(crearTarjetaMito).join('');
+}
 
-  contenedor.innerHTML = data.mitos_y_tradicion_oral.map((m) => {
-    const est = badgeEstado(m.verificacion);
-    const tip = badgeTipo(m.tipo);
-    return `
-      <article class="card">
-        <h3>${m.nombre}</h3>
-        <p><strong>Pueblo / Región:</strong> ${m.pueblo}</p>
-        <p>${m.descripcion}</p>
-        <div class="card-badges">
-          <span class="badge ${est.clase}">${est.texto}</span>
-          <span class="badge ${tip.clase}">${tip.texto}</span>
-        </div>
-      </article>
-    `;
-  }).join('');
+function renderMitosPorRegion(data) {
+  const contenedor = document.getElementById('mitos-por-region');
+  if (!contenedor || !data?.mitos_y_tradicion_oral) return;
+
+  let regionActiva = 'todas';
+  let textoBusqueda = '';
+  const ordenRegiones = ['Caribe', 'Andina', 'Pacífico', 'Amazonía'];
+
+  const pintar = () => {
+    const q = textoBusqueda.trim().toLowerCase();
+    const filtrados = data.mitos_y_tradicion_oral.filter((m) => {
+      const okRegion = regionActiva === 'todas' || m.region === regionActiva;
+      const okTexto = !q || [m.nombre, m.etnia, m.region, m.pueblo, m.descripcion].some((c) => c.toLowerCase().includes(q));
+      return okRegion && okTexto;
+    });
+
+    if (!filtrados.length) {
+      contenedor.innerHTML = '<div class="card"><p>No se encontraron mitos o leyendas con ese filtro.</p></div>';
+      return;
+    }
+
+    const regionesPresentes = ordenRegiones.filter((r) => filtrados.some((m) => m.region === r));
+    contenedor.innerHTML = regionesPresentes.map((region) => {
+      const items = filtrados.filter((m) => m.region === region);
+      return `
+        <section class="region-group">
+          <h2 class="region-heading" style="text-align:left;">Región ${region}</h2>
+          <div class="grid">
+            ${items.map(crearTarjetaMito).join('')}
+          </div>
+        </section>
+      `;
+    }).join('');
+  };
+
+  pintar();
+
+  const buscador = document.getElementById('mitos-buscador');
+  if (buscador) {
+    buscador.addEventListener('input', (e) => {
+      textoBusqueda = e.target.value;
+      pintar();
+    });
+  }
+
+  document.querySelectorAll('#mitos-filtros-region .filter-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#mitos-filtros-region .filter-pill').forEach((b) => b.classList.remove('activo'));
+      btn.classList.add('activo');
+      regionActiva = btn.dataset.region || 'todas';
+      pintar();
+    });
+  });
 }
 
 function renderBlog() {
@@ -98,109 +162,6 @@ function renderBlog() {
       <p style="font-size:0.84rem;color:#64748b;margin-top:auto;padding-top:0.5rem;">${e.fecha}</p>
     </article>
   `).join('');
-}
-
-function renderFuenteUniversal(data) {
-  const statsEl = document.getElementById('universal-stats');
-  const pueblosEl = document.getElementById('universal-pueblos');
-  const lenguasEl = document.getElementById('universal-lenguas');
-  const fuentesEl = document.getElementById('universal-fuentes');
-  if (!statsEl || !pueblosEl || !lenguasEl || !data) return;
-
-  const est = data.estadisticas_oficiales;
-  statsEl.innerHTML = `
-    <div class="stat-card">
-      <div class="stat-number">${est.pueblos_indigenas_cantidad}</div>
-      <div class="stat-label">Pueblos Indígenas</div>
-      <div class="stat-note">${est.poblacion_indigena.toLocaleString('es-CO')} personas (${est.porcentaje_indigena} nacional, DANE 2018)</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-number">4,67 M</div>
-      <div class="stat-label">Población NARP</div>
-      <div class="stat-note">${est.poblacion_narp_estimada.toLocaleString('es-CO')} personas (${est.porcentaje_narp}) — Negra, Afro, Raizal y Palenquera</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-number">${est.lenguas_nativas_total}</div>
-      <div class="stat-label">Lenguas Nativas</div>
-      <div class="stat-note">${est.lenguas_indigenas} indígenas, ${est.lenguas_criollas} criollas y ${est.lengua_romani} romaní (Ley 1381/2010)</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-number">${est.poblacion_rrom.toLocaleString('es-CO')}</div>
-      <div class="stat-label">Pueblo Rrom (Gitano)</div>
-      <div class="stat-note">Organizado en kumpanias tradicionales (DANE CNPV 2018)</div>
-    </div>
-  `;
-
-  let filtroActivo = 'todos';
-  let textoBusqueda = '';
-
-  const pintarPueblos = () => {
-    const q = textoBusqueda.trim().toLowerCase();
-    const filtrados = data.pueblos_y_culturas.filter((p) => {
-      const okCat = filtroActivo === 'todos' || p.categoria.toLowerCase().includes(filtroActivo);
-      const okTexto = !q || [p.nombre, p.region, p.lengua, p.saberes, p.categoria].some((c) => c.toLowerCase().includes(q));
-      return okCat && okTexto;
-    });
-
-    if (!filtrados.length) {
-      pueblosEl.innerHTML = '<div class="card"><p>No se encontraron registros que coincidan con tu búsqueda.</p></div>';
-      return;
-    }
-
-    pueblosEl.innerHTML = filtrados.map((p) => {
-      const badge = badgeEstado(p.estado);
-      return `
-        <article class="card">
-          <h3>${p.nombre}</h3>
-          <p><strong>Categoría:</strong> ${p.categoria}</p>
-          <p><strong>Región:</strong> ${p.region}</p>
-          <p><strong>Lengua:</strong> ${p.lengua}</p>
-          <p>${p.saberes}</p>
-          <div class="card-badges">
-            <span class="badge ${badge.clase}">${badge.texto}</span>
-            <span class="source-tag">${p.fuente}</span>
-          </div>
-        </article>
-      `;
-    }).join('');
-  };
-
-  pintarPueblos();
-
-  const inputBuscador = document.getElementById('universal-buscador');
-  if (inputBuscador) {
-    inputBuscador.addEventListener('input', (e) => {
-      textoBusqueda = e.target.value;
-      pintarPueblos();
-    });
-  }
-
-  document.querySelectorAll('.filter-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('activo'));
-      btn.classList.add('activo');
-      filtroActivo = btn.dataset.filter || 'todos';
-      pintarPueblos();
-    });
-  });
-
-  lenguasEl.innerHTML = data.familias_linguisticas.map((f) => `
-    <article class="card">
-      <h3>${f.familia}</h3>
-      <p><strong>Lenguas:</strong> ${f.ejemplos.join(', ')}</p>
-      <p><strong>Regiones:</strong> ${f.regiones.join(', ')}</p>
-    </article>
-  `).join('');
-
-  if (fuentesEl && data.metadata?.fuentes_principales) {
-    fuentesEl.innerHTML = data.metadata.fuentes_principales.map((f) => `
-      <article class="card">
-        <h3>${f.sigla}</h3>
-        <p>${f.nombre}</p>
-        <p style="margin-top:auto;padding-top:0.5rem;"><a href="${f.url}" target="_blank" rel="noopener noreferrer">Visitar fuente oficial →</a></p>
-      </article>
-    `).join('');
-  }
 }
 
 function initLightbox() {
@@ -237,7 +198,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const data = await cargarConocimiento();
   if (data) {
     renderHallazgos(data);
-    renderMitos(data);
-    renderFuenteUniversal(data);
+    renderMitosHome(data);
+    renderMitosPorRegion(data);
   }
 });

@@ -1,14 +1,15 @@
 {
   "metadata": {
-    "nombre": "Fuente Universal de Conocimiento - Etnocolombia",
-    "version": "2.0.0",
+    "nombre": "Fuente Interna de Conocimiento - Etnocolombia",
+    "version": "3.0.0",
     "ultima_actualizacion": "2027-01-01",
     "idioma": "es-CO",
-    "descripcion": "Base de datos abierta y estructurada sobre pueblos étnicos, lenguas nativas, poblamiento temprano, patrimonio UNESCO y tradición oral de Colombia.",
+    "descripcion": "Base de conocimiento estructurada sobre pueblos étnicos, lenguas nativas, poblamiento temprano, culturas prehispánicas, mitos por etnias/regiones y patrimonio de Colombia.",
     "fuentes_principales": [
       { "sigla": "DANE", "nombre": "Departamento Administrativo Nacional de Estadística - CNPV 2018", "url": "https://www.dane.gov.co" },
       { "sigla": "MinCulturas", "nombre": "Ministerio de las Culturas, las Artes y los Saberes - Ley 1381 de 2010", "url": "https://www.mincultura.gov.co" },
       { "sigla": "ICANH", "nombre": "Instituto Colombiano de Antropología e Historia", "url": "https://www.icanh.gov.co" },
+      { "sigla": "Museo del Oro", "nombre": "Museo del Oro - Banco de la República de Colombia", "url": "https://www.banrepcultural.org" },
       { "sigla": "UNESCO", "nombre": "Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura", "url": "https://whc.unesco.org" },
       { "sigla": "ICC", "nombre": "Instituto Caro y Cuervo", "url": "https://www.caroycuervo.gov.co" }
     ]
@@ -88,7 +89,7 @@
       "categoria": "Indígena",
       "region": "Chocó, Antioquia, Risaralda, Caldas, Córdoba",
       "lengua": "Emberá (familia Chocó)",
-      "saberes": "Collares okama en chaquiras, pintura corporal con jagua, cestería en werregue y navegación fluvial.",
+      "saberes": "Pintura corporal con kipará (jagua), collares okama en chaquiras, cestería en fibras vegetales (werregue/iraca), tallado en madera y medicina espiritual del Jaibaná.",
       "estado": "verificado",
       "fuente": "MinCulturas / ONIC"
     },
@@ -102,11 +103,20 @@
       "fuente": "UNESCO / MinCulturas"
     },
     {
+      "nombre": "Kogui",
+      "categoria": "Indígena",
+      "region": "Sierra Nevada de Santa Marta (Magdalena, La Guajira, Cesar)",
+      "lengua": "Kogui / Kougian (familia Chibcha)",
+      "saberes": "Ley de Origen y cuidado espiritual del territorio (Aluna), tejido tradicional en algodón y fique.",
+      "estado": "verificado",
+      "fuente": "UNESCO / ONIC"
+    },
+    {
       "nombre": "Palenquero (San Basilio de Palenque)",
       "categoria": "Afrocolombiano / Palenquero",
       "region": "Mahates, Bolívar",
       "lengua": "Ri Palengue / Palenquero (criolla de base española y léxico bantú)",
-      "saberes": "Primer pueblo libre de América, lumbalú (ritual fúnebre), música tradicional (bullerengue, son palenquero) y organización en kuagros. Obra Maestra del Patrimonio Oral e Intangible UNESCO (2008).",
+      "saberes": "Primer pueblo libre de América, lumbalú (ritual fúnebre), música tradicional (bullerengue, son palenquero) y organización en kuagros. Obra Maestra UNESCO (2008).",
       "estado": "verificado",
       "fuente": "UNESCO / DANE"
     },
@@ -128,6 +138,15 @@
       "estado": "verificado",
       "fuente": "DANE CNPV 2018 / MinCulturas"
     }
+  ],
+  "culturas_museo_oro": [
+    { "cultura": "Muisca", "region": "Altiplano Cundiboyacense", "emblema": "Balsa Muisca y tunjos votivos (técnica cera perdida)", "fuente": "Museo del Oro - Banrep" },
+    { "cultura": "Quimbaya", "region": "Cauca Medio (Eje Cafetero)", "emblema": "Poporo Quimbaya y orfebrería de volúmenes tersos", "fuente": "Museo del Oro - Banrep" },
+    { "cultura": "Tairona", "region": "Sierra Nevada de Santa Marta", "emblema": "Pectorales en tumbaga, colgantes de hombre-murciélago y ciudades de piedra", "fuente": "Museo del Oro - Banrep" },
+    { "cultura": "Calima", "region": "Valle del Cauca (Ilama y Yotoco)", "emblema": "Máscaras funerarias en oro martillado, diademas y narigueras", "fuente": "Museo del Oro - Banrep" },
+    { "cultura": "Zenú (Sinú)", "region": "Córdoba, Sucre y Bolívar", "emblema": "Orfebrería en filigrana fundida y sistema de canales hidráulicos", "fuente": "Museo del Oro - Banrep" },
+    { "cultura": "Tumaco-La Tolita", "region": "Costa Pacífica Sur (Nariño)", "emblema": "Metalurgia temprana del platino y figurillas realistas en cerámica", "fuente": "Museo del Oro - Banrep" },
+    { "cultura": "Tolima", "region": "Valle alto del río Magdalena", "emblema": "Pectorales simétricos de geometrización abstracta", "fuente": "Museo del Oro - Banrep" }
   ],
   "arqueologia_y_poblamiento": [
     {
@@ -176,6 +195,24 @@
       "fuente": "ICANH"
     },
     {
+      "nombre": "San Jacinto 1",
+      "sitio": "Serranía de San Jacinto, Bolívar (Caribe)",
+      "anosAprox": "7.000 - 8.000",
+      "evidencia": "Cerámica temprana con desgrasante de fibra vegetal",
+      "estado": "verificado",
+      "descripcion": "Uno de los complejos alfareros más antiguos de Colombia y América, desarrollado por grupos seminómadas del Caribe.",
+      "fuente": "ICANH"
+    },
+    {
+      "nombre": "Monsú y Puerto Hormiga",
+      "sitio": "Canal del Dique y Cartagena, Bolívar (Caribe)",
+      "anosAprox": "4.800 - 5.800",
+      "evidencia": "Concheros y vasijas cerámicas incisas",
+      "estado": "verificado",
+      "descripcion": "Asentamientos tempranos de pescadores y recolectores de manglar investigados por Gerardo Reichel-Dolmatoff.",
+      "fuente": "ICANH / Banrep"
+    },
+    {
       "nombre": "Parque Arqueológico de San Agustín",
       "sitio": "San Agustín e Isnos, Huila",
       "anosAprox": "Siglos I - VIII d. C.",
@@ -196,53 +233,112 @@
   ],
   "mitos_y_tradicion_oral": [
     {
+      "nombre": "Juyá y Pulowi",
+      "etnia": "Wayúu",
+      "region": "Caribe",
+      "pueblo": "Pueblo Wayúu (La Guajira)",
+      "tipo": "tradicion_oral",
+      "verificacion": "no_verificado",
+      "descripcion": "Dualidad cosmológica entre Juyá (la lluvia errante y la energía vital) y Pulowi (deidad femenina de los vientos, la sequía, las cuevas y los lugares sagrados del mar y el monte)."
+    },
+    {
+      "nombre": "Aluna (La Mente Universal)",
+      "etnia": "Kogui",
+      "region": "Caribe",
+      "pueblo": "Pueblo Kogui (Sierra Nevada de Santa Marta)",
+      "tipo": "tradicion_oral",
+      "verificacion": "no_verificado",
+      "descripcion": "Principio creador y madre espiritual de todo lo existente. Según la Ley de Origen, todo nace primero en el pensamiento (Aluna) antes de manifestarse en el mundo físico."
+    },
+    {
+      "nombre": "El Hombre Caimán",
+      "etnia": "Tradición Caribeña",
+      "region": "Caribe",
+      "pueblo": "Plato, Magdalena",
+      "tipo": "mito_o_leyenda",
+      "verificacion": "no_verificado",
+      "descripcion": "Leyenda ribereña sobre un hombre que, mediante pócimas, se transformaba en caimán a orillas del río Magdalena."
+    },
+    {
       "nombre": "Bachué",
+      "etnia": "Muisca",
+      "region": "Andina",
       "pueblo": "Pueblo Muisca (Altiplano Cundiboyacense)",
       "tipo": "tradicion_oral",
       "verificacion": "no_verificado",
-      "descripcion": "Madre primordial de la humanidad muisca que emergió de la laguna de Iguaque junto a un niño y dio origen a los primeros pobladores antes de regresar al agua."
+      "descripcion": "Madre primordial de la humanidad muisca que emergió de la laguna de Iguaque junto a un niño, pobló la tierra y finalmente regresó al agua convertida en serpiente."
     },
     {
       "nombre": "Bochica",
+      "etnia": "Muisca",
+      "region": "Andina",
       "pueblo": "Pueblo Muisca (Sabana de Bogotá)",
       "tipo": "tradicion_oral",
       "verificacion": "no_verificado",
       "descripcion": "Maestro civilizador que enseñó el tejido, la alfarería y las normas morales, y abrió el Salto del Tequendama con su vara de oro para desaguar la sabana inundada."
     },
     {
-      "nombre": "Yuruparí",
-      "pueblo": "Pueblos del Vaupés (Amazonía)",
-      "tipo": "tradicion_oral",
-      "verificacion": "no_verificado",
-      "descripcion": "Complejo mítico y ritual sagrado amazónico ligado a la transmisión de las leyes ancestrales, la música de flautas sagradas y la relación con el territorio (Patrimonio UNESCO 2011)."
-    },
-    {
       "nombre": "El Mohán",
-      "pueblo": "Pueblos ribereños del Magdalena y Cauca",
+      "etnia": "Pueblos Ribereños",
+      "region": "Andina",
+      "pueblo": "Cuencas del Magdalena y Cauca",
       "tipo": "mito_o_leyenda",
       "verificacion": "no_verificado",
       "descripcion": "Espíritu guardián de los ríos, descrito como un anciano de pelo largo que habita en cuevas subacuáticas y protege las aguas."
     },
     {
       "nombre": "La Madremonte",
-      "pueblo": "Comunidades andinas y amazónicas",
+      "etnia": "Comunidades Andinas",
+      "region": "Andina",
+      "pueblo": "Montañas y bosques de Colombia",
       "tipo": "tradicion_oral",
       "verificacion": "no_verificado",
-      "descripcion": "Guardiana de los bosques y nacimientos de agua; simboliza el respeto ecológico y la protección de la selva."
+      "descripcion": "Guardiana de los bosques y nacimientos de agua; simboliza el respeto ecológico y la protección de la selva frente a la tala."
     },
     {
-      "nombre": "El Hombre Caimán",
-      "pueblo": "Plato, Magdalena",
+      "nombre": "La Tunda",
+      "etnia": "Afrocolombiano",
+      "region": "Pacífico",
+      "pueblo": "Comunidades afrodescendientes del Pacífico",
       "tipo": "mito_o_leyenda",
       "verificacion": "no_verificado",
-      "descripcion": "Leyenda ribereña sobre un hombre transformado en caimán en las aguas del río Magdalena."
+      "descripcion": "Espíritu del monte y los manglares que imita voces familiares para atraer a quienes se internan sin respeto en la selva del Pacífico."
     },
     {
-      "nombre": "La Llorona",
-      "pueblo": "Diversas regiones de Colombia",
+      "nombre": "El Riviel",
+      "etnia": "Afrocolombiano",
+      "region": "Pacífico",
+      "pueblo": "Navegantes y bogas del litoral Pacífico",
+      "tipo": "mito_o_leyenda",
+      "verificacion": "no_verificado",
+      "descripcion": "Ánima que recorre ríos y esteros en una canoa con luz fosforescente, advirtiendo o desorientando a los navegantes nocturnos imprudentes."
+    },
+    {
+      "nombre": "Los Espíritus Jai y el Jaibaná",
+      "etnia": "Emberá",
+      "region": "Pacífico",
+      "pueblo": "Pueblo Emberá (Chocó y Eje Cafetero)",
       "tipo": "tradicion_oral",
       "verificacion": "no_verificado",
-      "descripcion": "Relato popular nocturno asociado a ríos y quebradas sobre una mujer que lamenta la pérdida de sus hijos."
+      "descripcion": "Relatos sobre los jai (esencias espirituales de la selva y los animales) con los que dialoga el Jaibaná mediante cantos sagrados para sanar y equilibrar la comunidad."
+    },
+    {
+      "nombre": "Yuruparí",
+      "etnia": "Tukano y Vaupés",
+      "region": "Amazonía",
+      "pueblo": "Pueblos del Vaupés (Amazonía)",
+      "tipo": "tradicion_oral",
+      "verificacion": "no_verificado",
+      "descripcion": "Complejo mítico y ritual sagrado amazónico ligado a la transmisión de las leyes ancestrales y flautas sagradas (Patrimonio UNESCO 2011)."
+    },
+    {
+      "nombre": "Los Dueños de la Selva",
+      "etnia": "Uitoto / Amazónico",
+      "region": "Amazonía",
+      "pueblo": "Pueblos indígenas de la Amazonía colombiana",
+      "tipo": "tradicion_oral",
+      "verificacion": "no_verificado",
+      "descripcion": "Relatos sobre los protectores espirituales de los animales y plantas sagradas (coca y tabaco), que exigen permiso y reciprocidad antes de cazar o recolectar."
     }
   ]
 }

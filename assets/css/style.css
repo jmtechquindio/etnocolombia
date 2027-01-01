@@ -910,3 +910,21 @@ footer a:hover {
   padding: 3px 9px;
   border-radius: 6px;
 }
+
+.region-group {
+  margin-bottom: 2.5rem;
+}
+
+.region-heading {
+  font-size: 1.45rem;
+  color: #065f46;
+  border-left: 4px solid #065f46;
+  padding-left: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.badge-region {
+  background: #0f766e;
+  color: #ffffff;
+  margin-bottom: 0;
+}
