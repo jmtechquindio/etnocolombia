@@ -1,0 +1,248 @@
+{
+  "metadata": {
+    "nombre": "Fuente Universal de Conocimiento - Etnocolombia",
+    "version": "2.0.0",
+    "ultima_actualizacion": "2027-01-01",
+    "idioma": "es-CO",
+    "descripcion": "Base de datos abierta y estructurada sobre pueblos étnicos, lenguas nativas, poblamiento temprano, patrimonio UNESCO y tradición oral de Colombia.",
+    "fuentes_principales": [
+      { "sigla": "DANE", "nombre": "Departamento Administrativo Nacional de Estadística - CNPV 2018", "url": "https://www.dane.gov.co" },
+      { "sigla": "MinCulturas", "nombre": "Ministerio de las Culturas, las Artes y los Saberes - Ley 1381 de 2010", "url": "https://www.mincultura.gov.co" },
+      { "sigla": "ICANH", "nombre": "Instituto Colombiano de Antropología e Historia", "url": "https://www.icanh.gov.co" },
+      { "sigla": "UNESCO", "nombre": "Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura", "url": "https://whc.unesco.org" },
+      { "sigla": "ICC", "nombre": "Instituto Caro y Cuervo", "url": "https://www.caroycuervo.gov.co" }
+    ]
+  },
+  "estadisticas_oficiales": {
+    "censo": "Censo Nacional de Población y Vivienda (CNPV) 2018 - DANE",
+    "pueblos_indigenas_cantidad": 115,
+    "poblacion_indigena": 1905617,
+    "porcentaje_indigena": "4,4%",
+    "pueblos_mayor_poblacion": ["Wayuu", "Zenú", "Nasa", "Pastos"],
+    "porcentaje_cuatro_mayores": "58,1%",
+    "poblacion_narp_estimada": 4671160,
+    "porcentaje_narp": "9,34%",
+    "nota_narp": "Incluye población negra, afrocolombiana, raizal y palenquera (consolidado DANE / ECV 2018).",
+    "poblacion_rrom": 2649,
+    "lenguas_nativas_total": 68,
+    "lenguas_indigenas": 65,
+    "lenguas_criollas": 2,
+    "lengua_romani": 1,
+    "familias_linguisticas_indigenas": 13
+  },
+  "familias_linguisticas": [
+    { "familia": "Arawak", "ejemplos": ["Wayuunaiki", "Achagua", "Curripaco", "Piapoco"], "regiones": ["Caribe", "Orinoquía", "Amazonía"] },
+    { "familia": "Chibcha", "ejemplos": ["Ika (Arhuaco)", "Kogui", "Damana", "Uwa", "Barí"], "regiones": ["Sierra Nevada de Santa Marta", "Catatumbo", "Andes Orientales"] },
+    { "familia": "Chocó", "ejemplos": ["Emberá", "Wounaan"], "regiones": ["Pacífico", "Chocó", "Eje Cafetero", "Antioquia"] },
+    { "familia": "Tucano", "ejemplos": ["Tucano", "Desano", "Tuyuca", "Wanano", "Piratapuyo", "Bará"], "regiones": ["Amazonía (Vaupés)"] },
+    { "familia": "Caribe", "ejemplos": ["Yukpa", "Carijona", "Ette Naka"], "regiones": ["Perijá", "Magdalena", "Amazonía"] },
+    { "familia": "Guahibo", "ejemplos": ["Sikuani", "Cuiba", "Hitnu"], "regiones": ["Orinoquía"] },
+    { "familia": "Huitoto (Uitoto)", "ejemplos": ["Uitoto", "Ocaina", "Nonuya"], "regiones": ["Amazonía (Putumayo, Caquetá, Amazonas)"] },
+    { "familia": "Bora", "ejemplos": ["Bora", "Miraña"], "regiones": ["Amazonía"] },
+    { "familia": "Makú (Puinave-Kakua)", "ejemplos": ["Nukak", "Kakua", "Puinave"], "regiones": ["Guaviare", "Vaupés", "Guainía"] },
+    { "familia": "Quechua", "ejemplos": ["Inga", "Kichwa"], "regiones": ["Putumayo", "Nariño", "Cauca"] },
+    { "familia": "Sáliba", "ejemplos": ["Sáliba"], "regiones": ["Orinoquía (Casanare, Meta)"] },
+    { "familia": "Ticuna", "ejemplos": ["Tikuna"], "regiones": ["Trapecio Amazónico"] },
+    { "familia": "Lenguas aisladas o independientes", "ejemplos": ["Nasa Yuwe", "Kamsá", "Cofán", "Andoque", "Tinigua"], "regiones": ["Cauca", "Putumayo", "Amazonía"] },
+    { "familia": "Criollas y Romaní", "ejemplos": ["Creole / Kriol (San Andrés y Providencia)", "Ri Palengue / Palenquero (San Basilio de Palenque)", "Romanés (Pueblo Rrom)"], "regiones": ["Caribe Insular", "Bolívar", "Kumpanias urbanas"] }
+  ],
+  "pueblos_y_culturas": [
+    {
+      "nombre": "Wayuu",
+      "categoria": "Indígena",
+      "region": "Península de La Guajira",
+      "lengua": "Wayuunaiki (familia Arawak)",
+      "saberes": "Tejido tradicional de mochilas y chinchorros con diseños kanaas, derecho consuetudinario (palabrero) reconocido por UNESCO.",
+      "estado": "verificado",
+      "fuente": "DANE CNPV 2018 / UNESCO"
+    },
+    {
+      "nombre": "Zenú",
+      "categoria": "Indígena",
+      "region": "Córdoba y Sucre (Caribe)",
+      "lengua": "Español (en proceso de recuperación lingüística)",
+      "saberes": "Trenzado en caña flecha y elaboración del sombrero vueltiao (Símbolo Cultural de la Nación, Ley 908 de 2004), ingeniería hidráulica prehispánica en la depresión momposina.",
+      "estado": "verificado",
+      "fuente": "DANE CNPV 2018 / MinCulturas"
+    },
+    {
+      "nombre": "Nasa (Páez)",
+      "categoria": "Indígena",
+      "region": "Cauca, Valle del Cauca, Huila y Tolima",
+      "lengua": "Nasa Yuwe (lengua independiente)",
+      "saberes": "Guardia Indígena, medicina tradicional thë' wala, tejido de chumbes y chigras, organización comunitaria en resguardos.",
+      "estado": "verificado",
+      "fuente": "DANE CNPV 2018 / CRIC"
+    },
+    {
+      "nombre": "Pastos",
+      "categoria": "Indígena",
+      "region": "Nariño y Putumayo (Andes del Sur)",
+      "lengua": "Español (con léxico ancestral quechua y pasto)",
+      "saberes": "Chagra andina, calendario solar y lunar, tejido en guanga y música tradicional andina.",
+      "estado": "verificado",
+      "fuente": "DANE CNPV 2018"
+    },
+    {
+      "nombre": "Emberá",
+      "categoria": "Indígena",
+      "region": "Chocó, Antioquia, Risaralda, Caldas, Córdoba",
+      "lengua": "Emberá (familia Chocó)",
+      "saberes": "Collares okama en chaquiras, pintura corporal con jagua, cestería en werregue y navegación fluvial.",
+      "estado": "verificado",
+      "fuente": "MinCulturas / ONIC"
+    },
+    {
+      "nombre": "Arhuaco (Ika)",
+      "categoria": "Indígena",
+      "region": "Sierra Nevada de Santa Marta (Cesar, Magdalena, La Guajira)",
+      "lengua": "Ika (familia Chibcha)",
+      "saberes": "Sistema de conocimiento ancestral de los Mamos (Patrimonio Inmaterial UNESCO 2022 junto a Kogui, Wiwa y Kankuamo) y mochilas en lana natural.",
+      "estado": "verificado",
+      "fuente": "UNESCO / MinCulturas"
+    },
+    {
+      "nombre": "Palenquero (San Basilio de Palenque)",
+      "categoria": "Afrocolombiano / Palenquero",
+      "region": "Mahates, Bolívar",
+      "lengua": "Ri Palengue / Palenquero (criolla de base española y léxico bantú)",
+      "saberes": "Primer pueblo libre de América, lumbalú (ritual fúnebre), música tradicional (bullerengue, son palenquero) y organización en kuagros. Obra Maestra del Patrimonio Oral e Intangible UNESCO (2008).",
+      "estado": "verificado",
+      "fuente": "UNESCO / DANE"
+    },
+    {
+      "nombre": "Raizal",
+      "categoria": "Afrocaribeño / Raizal",
+      "region": "Archipiélago de San Andrés, Providencia y Santa Catalina",
+      "lengua": "Creole / Kriol (base inglesa) y español",
+      "saberes": "Arquitectura tradicional isleña en madera, navegación, cocina del mar (rundown) y tradición musical calipso, mento y schottische.",
+      "estado": "verificado",
+      "fuente": "DANE / MinCulturas"
+    },
+    {
+      "nombre": "Pueblo Rrom (Gitano)",
+      "categoria": "Rrom",
+      "region": "Kumpanias en ciudades como Bogotá, Girón, Cúcuta, Sahagún, Pasto",
+      "lengua": "Romaní (Romanés)",
+      "saberes": "Organización social en kumpanias, justicia interna (kriss romaní), forja tradicional y transmisión oral.",
+      "estado": "verificado",
+      "fuente": "DANE CNPV 2018 / MinCulturas"
+    }
+  ],
+  "arqueologia_y_poblamiento": [
+    {
+      "nombre": "Serranía de Chiribiquete y La Lindosa",
+      "sitio": "Caquetá y Guaviare (Amazonía)",
+      "anosAprox": "19.000 - 21.000",
+      "evidencia": "Más de 75.000 pictogramas rupestres y suelos antropogénicos",
+      "estado": "en_estudio",
+      "descripcion": "Patrimonio Mixto de la Humanidad UNESCO (2018). Investigaciones del ICANH documentan presencia humana temprana en bosque húmedo tropical y un complejo mural monumental.",
+      "fuente": "ICANH / UNESCO"
+    },
+    {
+      "nombre": "Pubenza",
+      "sitio": "Tocaima, Valle del Magdalena, Cundinamarca",
+      "anosAprox": "16.400",
+      "evidencia": "Industria lítica y restos asociados a megafauna",
+      "estado": "verificado",
+      "descripcion": "Yacimiento en valle interandino bajo que aporta evidencia temprana de adaptación humana previa al Holoceno.",
+      "fuente": "ICANH"
+    },
+    {
+      "nombre": "El Abra",
+      "sitio": "Zipaquirá y Tocancipá, Cundinamarca",
+      "anosAprox": "12.400",
+      "evidencia": "Abrigos rocosos y artefactos líticos",
+      "estado": "verificado",
+      "descripcion": "Referente clásico del Paleoindio colombiano investigado por Gonzalo Correal y Thomas van der Hammen.",
+      "fuente": "ICANH"
+    },
+    {
+      "nombre": "Tibitó",
+      "sitio": "Tocancipá, Sabana de Bogotá",
+      "anosAprox": "11.740",
+      "evidencia": "Herramientas líticas asociadas a megafauna (mastodonte y caballo americano)",
+      "estado": "verificado",
+      "descripcion": "Sitio al aire libre que demuestra la interacción temprana entre grupos humanos y fauna pleistocénica extinta.",
+      "fuente": "ICANH"
+    },
+    {
+      "nombre": "Hombre de Tequendama",
+      "sitio": "Soacha, Cundinamarca",
+      "anosAprox": "11.000",
+      "evidencia": "Osamentas humanas, entierros y herramientas líticas",
+      "estado": "verificado",
+      "descripcion": "Secuencia estratigráfica continua desde la transición Pleistoceno-Holoceno en abrigos rocosos de la Sabana de Bogotá.",
+      "fuente": "ICANH"
+    },
+    {
+      "nombre": "Parque Arqueológico de San Agustín",
+      "sitio": "San Agustín e Isnos, Huila",
+      "anosAprox": "Siglos I - VIII d. C.",
+      "evidencia": "Esculturas megalíticas y centros ceremoniales",
+      "estado": "verificado",
+      "descripcion": "Patrimonio Mundial UNESCO (1995). El mayor conjunto de monumentos religiosos y estatuaria lítica prehispánica de Sudamérica.",
+      "fuente": "UNESCO / ICANH"
+    },
+    {
+      "nombre": "Parque Arqueológico Nacional de Tierradentro",
+      "sitio": "Inzá, Cauca",
+      "anosAprox": "Siglos VI - X d. C.",
+      "evidencia": "Hipogeos (tumbas subterráneas policromadas)",
+      "estado": "verificado",
+      "descripcion": "Patrimonio Mundial UNESCO (1995). Cámaras funerarias monumentales excavadas en roca volcánica con decoración geométrica.",
+      "fuente": "UNESCO / ICANH"
+    }
+  ],
+  "mitos_y_tradicion_oral": [
+    {
+      "nombre": "Bachué",
+      "pueblo": "Pueblo Muisca (Altiplano Cundiboyacense)",
+      "tipo": "tradicion_oral",
+      "verificacion": "no_verificado",
+      "descripcion": "Madre primordial de la humanidad muisca que emergió de la laguna de Iguaque junto a un niño y dio origen a los primeros pobladores antes de regresar al agua."
+    },
+    {
+      "nombre": "Bochica",
+      "pueblo": "Pueblo Muisca (Sabana de Bogotá)",
+      "tipo": "tradicion_oral",
+      "verificacion": "no_verificado",
+      "descripcion": "Maestro civilizador que enseñó el tejido, la alfarería y las normas morales, y abrió el Salto del Tequendama con su vara de oro para desaguar la sabana inundada."
+    },
+    {
+      "nombre": "Yuruparí",
+      "pueblo": "Pueblos del Vaupés (Amazonía)",
+      "tipo": "tradicion_oral",
+      "verificacion": "no_verificado",
+      "descripcion": "Complejo mítico y ritual sagrado amazónico ligado a la transmisión de las leyes ancestrales, la música de flautas sagradas y la relación con el territorio (Patrimonio UNESCO 2011)."
+    },
+    {
+      "nombre": "El Mohán",
+      "pueblo": "Pueblos ribereños del Magdalena y Cauca",
+      "tipo": "mito_o_leyenda",
+      "verificacion": "no_verificado",
+      "descripcion": "Espíritu guardián de los ríos, descrito como un anciano de pelo largo que habita en cuevas subacuáticas y protege las aguas."
+    },
+    {
+      "nombre": "La Madremonte",
+      "pueblo": "Comunidades andinas y amazónicas",
+      "tipo": "tradicion_oral",
+      "verificacion": "no_verificado",
+      "descripcion": "Guardiana de los bosques y nacimientos de agua; simboliza el respeto ecológico y la protección de la selva."
+    },
+    {
+      "nombre": "El Hombre Caimán",
+      "pueblo": "Plato, Magdalena",
+      "tipo": "mito_o_leyenda",
+      "verificacion": "no_verificado",
+      "descripcion": "Leyenda ribereña sobre un hombre transformado en caimán en las aguas del río Magdalena."
+    },
+    {
+      "nombre": "La Llorona",
+      "pueblo": "Diversas regiones de Colombia",
+      "tipo": "tradicion_oral",
+      "verificacion": "no_verificado",
+      "descripcion": "Relato popular nocturno asociado a ríos y quebradas sobre una mujer que lamenta la pérdida de sus hijos."
+    }
+  ]
+}

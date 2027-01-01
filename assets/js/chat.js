@@ -1,64 +1,71 @@
 // Chat Widget - Etnocolombia IA
 // En desarrollo local intenta conectar a FreeLLMAPI en http://localhost:8000/v1/chat/completions.
-// En GitHub Pages (HTTPS) responde con una base de conocimiento educativa local para evitar bloqueos de contenido mixto.
+// En GitHub Pages (HTTPS) consulta dinámicamente la Fuente Universal en assets/data/etnocolombia-conocimiento.json.
 
 const CHAT_API_URL = 'http://localhost:8000/v1/chat/completions';
+let CONOCIMIENTO_CHAT = null;
 
-const RESPUESTAS_LOCALES = [
-  {
-    claves: ['wayuu', 'guajira', 'mochila'],
-    respuesta: 'El pueblo Wayuu habita principalmente la península de La Guajira (Colombia y Venezuela). Son reconocidos por su tejido tradicional de mochilas y chinchorros, cuyos diseños geométricos (kanaas) transmiten historias, clan y relación con el territorio.'
-  },
-  {
-    claves: ['zenu', 'zenú', 'caña flecha', 'sombrero', 'vueltiao', 'cordoba', 'córdoba'],
-    respuesta: 'El pueblo Zenú, asentado principalmente en Córdoba y Sucre, es célebre por el trabajo en caña flecha y la elaboración del sombrero vueltiao, símbolo cultural de Colombia elaborado mediante trenzado geométrico.'
-  },
-  {
-    claves: ['embera', 'emberá', 'choco', 'chocó', 'okama'],
-    respuesta: 'El pueblo Emberá habita en distintas regiones del país, incluyendo el Chocó y el Eje Cafetero. Entre sus expresiones culturales destacan el tejido en chaquiras (okama), la cestería en fibras naturales y su relación profunda con los ríos y la selva.'
-  },
-  {
-    claves: ['arhuaco', 'sierra nevada', 'ika', 'kogui'],
-    respuesta: 'Los Arhuacos (Ika) viven en la Sierra Nevada de Santa Marta. Sus mochilas tradicionales tejidas en lana natural, fique o algodón simbolizan el pensamiento y la conexión espiritual con la naturaleza.'
-  },
-  {
-    claves: ['tequendama', 'poblamiento', 'abra'],
-    respuesta: 'Los abrigos rocosos de El Abra (~12.400 años AP) y Tequendama (~11.000 años AP), en Cundinamarca, son referencias fundamentales para estudiar el poblamiento temprano en Colombia.'
-  },
-  {
-    claves: ['chiribiquete', 'pictograma', 'pintura', 'rupestre', 'guaviare'],
-    respuesta: 'La Serranía de Chiribiquete alberga uno de los conjuntos de arte rupestre más extensos de América. Las dataciones exactas de sus distintos paneles continúan en estudio por parte de arqueólogos e investigadores.'
-  },
-  {
-    claves: ['mohan', 'mohán'],
-    respuesta: 'El Mohán es un relato de la tradición oral de las comunidades ribereñas del Magdalena y Cauca. Se describe como un ser guardián de los ríos que protege las aguas.'
-  },
-  {
-    claves: ['madremonte'],
-    respuesta: 'La Madremonte es una figura tradicional de los bosques y montañas colombianas, asociada al cuidado de la selva y al respeto por la naturaleza.'
-  },
-  {
-    claves: ['caiman', 'caimán', 'plato'],
-    respuesta: 'El Hombre Caimán es una leyenda popular de Plato, Magdalena, que relata la transformación de un hombre en caimán a orillas del río Magdalena.'
-  },
-  {
-    claves: ['llorona'],
-    respuesta: 'La Llorona forma parte de la tradición oral de varias regiones de Colombia y América Latina, generalmente asociada a ríos o quebradas en horas nocturnas.'
-  },
-  {
-    claves: ['hola', 'buenas', 'saludos'],
-    respuesta: '¡Hola! Puedo contarte sobre los pueblos Wayuu, Zenú, Emberá y Arhuaco, el poblamiento temprano (Tequendama, El Abra, Chiribiquete) o mitos y leyendas colombianas. ¿Qué tema te interesa?'
+async function obtenerBaseConocimientoChat() {
+  if (CONOCIMIENTO_CHAT) return CONOCIMIENTO_CHAT;
+  try {
+    const resp = await fetch('assets/data/etnocolombia-conocimiento.json');
+    if (resp.ok) CONOCIMIENTO_CHAT = await resp.json();
+  } catch (e) {
+    CONOCIMIENTO_CHAT = null;
   }
-];
+  return CONOCIMIENTO_CHAT;
+}
 
-function obtenerRespuestaLocal(texto) {
-  const normalizado = texto.toLowerCase();
-  for (const item of RESPUESTAS_LOCALES) {
-    if (item.claves.some((clave) => normalizado.includes(clave))) {
-      return item.respuesta;
+function normalizarTexto(str) {
+  return str
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+async function responderDesdeFuenteUniversal(pregunta) {
+  const q = normalizarTexto(pregunta);
+  const data = await obtenerBaseConocimientoChat();
+
+  if (q.match(/\b(hola|buenas|saludos|hey)\b/)) {
+    return '¡Hola! Puedo darte datos verificados del DANE, MinCulturas, ICANH y UNESCO sobre pueblos indígenas, afrocolombianos, raizales, palenqueros, Rrom, lenguas nativas, poblamiento temprano y mitos de Colombia. ¿Qué deseas consultar?';
+  }
+
+  if (data) {
+    if (q.includes('censo') || q.includes('cuantos') || q.includes('poblacion') || q.includes('estadistica') || q.includes('dane') || q.includes('lengua')) {
+      const e = data.estadisticas_oficiales;
+      return `Según el ${e.censo}: hay ${e.pueblos_indigenas_cantidad} pueblos indígenas (${e.poblacion_indigena.toLocaleString('es-CO')} personas, ${e.porcentaje_indigena}), ${e.poblacion_narp_estimada.toLocaleString('es-CO')} personas NARP (${e.porcentaje_narp}) y ${e.poblacion_rrom.toLocaleString('es-CO')} personas del pueblo Rrom. Además, en Colombia se hablan ${e.lenguas_nativas_total} lenguas nativas (${e.lenguas_indigenas} indígenas, ${e.lenguas_criollas} criollas y ${e.lengua_romani} romaní).`;
+    }
+
+    for (const p of data.pueblos_y_culturas || []) {
+      const nombreNorm = normalizarTexto(p.nombre);
+      if (q.includes(nombreNorm.split(' ')[0]) || q.includes(normalizarTexto(p.region).split(',')[0])) {
+        return `${p.nombre} (${p.categoria} · ${p.region}): Lengua: ${p.lengua}. ${p.saberes} [Fuente: ${p.fuente}]`;
+      }
+    }
+
+    for (const a of data.arqueologia_y_poblamiento || []) {
+      const palabras = normalizarTexto(a.nombre).split(/\s+/).filter((w) => w.length > 4);
+      if (palabras.some((w) => q.includes(w))) {
+        return `${a.nombre} (${a.sitio}, ${a.anosAprox}): ${a.descripcion} Evidencia: ${a.evidencia}. [Fuente: ${a.fuente}]`;
+      }
+    }
+
+    for (const m of data.mitos_y_tradicion_oral || []) {
+      const palabras = normalizarTexto(m.nombre).split(/\s+/).filter((w) => w.length > 3);
+      if (palabras.some((w) => q.includes(w))) {
+        return `${m.nombre} (${m.pueblo}): ${m.descripcion}`;
+      }
+    }
+
+    for (const f of data.familias_linguisticas || []) {
+      if (q.includes(normalizarTexto(f.familia).split(' ')[0]) || f.ejemplos.some((ej) => q.includes(normalizarTexto(ej).split(' ')[0]))) {
+        return `Familia lingüística ${f.familia}: incluye lenguas como ${f.ejemplos.join(', ')} en las regiones de ${f.regiones.join(', ')}.`;
+      }
     }
   }
-  return 'En la versión web pública estoy usando modo de consulta local. Puedes preguntarme por Wayuu, Zenú, Emberá, Arhuaco, Tequendama, El Abra, Chiribiquete, El Mohán, La Madremonte, El Hombre Caimán o La Llorona.';
+
+  return 'Puedo responder usando nuestra Fuente Universal sobre cifras del DANE, las 68 lenguas nativas, pueblos (Wayuu, Zenú, Nasa, Pastos, Emberá, Arhuaco, Palenquero, Raizal, Rrom), arqueología (Chiribiquete, Pubenza, El Abra, Tibitó, Tequendama, San Agustín, Tierradentro) o mitos (Bachué, Bochica, Yuruparí, El Mohán, La Madremonte).';
 }
 
 function esEntornoLocal() {
@@ -112,15 +119,14 @@ async function enviarMensaje() {
   const estado = document.createElement('div');
   estado.className = 'estado-typing';
   estado.id = 'estado-typing';
-  estado.textContent = 'Escribiendo...';
+  estado.textContent = 'Consultando...';
   mensajes.appendChild(estado);
   mensajes.scrollTop = mensajes.scrollHeight;
 
   if (!esEntornoLocal()) {
-    setTimeout(() => {
-      document.getElementById('estado-typing')?.remove();
-      agregarMensaje(obtenerRespuestaLocal(texto), 'asistente');
-    }, 300);
+    const respLocal = await responderDesdeFuenteUniversal(texto);
+    document.getElementById('estado-typing')?.remove();
+    agregarMensaje(respLocal, 'asistente');
     return;
   }
 
@@ -144,13 +150,14 @@ async function enviarMensaje() {
     if (!respuesta.ok) throw new Error('Error del servidor: ' + respuesta.status);
 
     const data = await respuesta.json();
-    const textoRespuesta = data.choices?.[0]?.message?.content || obtenerRespuestaLocal(texto);
+    const textoRespuesta = data.choices?.[0]?.message?.content || await responderDesdeFuenteUniversal(texto);
 
     document.getElementById('estado-typing')?.remove();
     agregarMensaje(textoRespuesta, 'asistente');
   } catch (e) {
+    const respLocal = await responderDesdeFuenteUniversal(texto);
     document.getElementById('estado-typing')?.remove();
-    agregarMensaje(obtenerRespuestaLocal(texto), 'asistente');
+    agregarMensaje(respLocal, 'asistente');
   }
 }
 
@@ -170,7 +177,7 @@ function limpiarChat() {
   if (!contenedor) return;
   contenedor.innerHTML = `
     <div class="mensaje-asistente">
-      ¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre pueblos étnicos, poblamiento temprano, Hombre de Tequendama, pictogramas de Chiribiquete, mitos y leyendas.
+      ¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre cifras del DANE, lenguas nativas, pueblos étnicos, poblamiento temprano o mitos de Colombia.
     </div>
   `;
 }

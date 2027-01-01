@@ -1,87 +1,35 @@
-// Etnocolombia - Sitio Web Principal
-// Datos compartidos de hallazgos, mitos y blog
+// Etnocolombia - Sitio Web Principal y Fuente Universal
+// Carga dinámica desde assets/data/etnocolombia-conocimiento.json
 
-const HALLAZGOS = [
-  {
-    nombre: 'Hombre de Tequendama',
-    sitio: 'Abrigo de Tequendama, Cundinamarca',
-    anosAprox: '11.000',
-    evidencia: 'Osamenta',
-    estado: 'verificado',
-    descripcion: 'Uno de los hallazgos humanos precerámicos más importantes de la Sabana de Bogotá.'
-  },
-  {
-    nombre: 'Pictogramas de Chiribiquete',
-    sitio: 'Serranía de Chiribiquete, Guaviare / Caquetá',
-    anosAprox: '20.000',
-    evidencia: 'Pictograma',
-    estado: 'en_estudio',
-    descripcion: 'Conjunto de pinturas rupestres cuya datación exacta sigue siendo objeto de investigación arqueológica.'
-  },
-  {
-    nombre: 'El Abra',
-    sitio: 'Zipaquirá, Cundinamarca',
-    anosAprox: '12.400',
-    evidencia: 'Herramientas líticas',
-    estado: 'verificado',
-    descripcion: 'Abrigos rocosos con evidencia temprana de presencia humana en el altiplano cundiboyacense.'
-  },
-  {
-    nombre: 'Higuerón 1',
-    sitio: 'Valle de Aburrá, Antioquia',
-    anosAprox: '10.500',
-    evidencia: 'Osamenta',
-    estado: 'en_estudio',
-    descripcion: 'Contexto arqueológico temprano reportado en Antioquia bajo revisión documental.'
-  }
-];
+let CONOCIMIENTO_CACHE = null;
 
-const MITOS = [
-  {
-    nombre: 'El Mohán',
-    pueblo: 'Pueblos ribereños del Magdalena',
-    tipo: 'mito_o_leyenda',
-    verificacion: 'no_verificado',
-    descripcion: 'Espíritu guardián de los ríos, descrito como un hombre anciano de pelo largo y barba que habita en cuevas bajo el agua.'
-  },
-  {
-    nombre: 'La Madremonte',
-    pueblo: 'Pueblos andinos y amazónicos',
-    tipo: 'tradicion_oral',
-    verificacion: 'no_verificado',
-    descripcion: 'Guardiana de los bosques y la naturaleza. Se dice que protege los montes de quienes talan árboles sin respeto.'
-  },
-  {
-    nombre: 'El Hombre Caimán',
-    pueblo: 'Plato, Magdalena',
-    tipo: 'mito_o_leyenda',
-    verificacion: 'no_verificado',
-    descripcion: 'Relato sobre un hombre que se transformaba en caimán para espiar a mujeres bañándose en el río Magdalena.'
-  },
-  {
-    nombre: 'La Llorona',
-    pueblo: 'Diversas regiones de Colombia',
-    tipo: 'tradicion_oral',
-    verificacion: 'no_verificado',
-    descripcion: 'Mujer que llora por sus hijos perdidos y aparece cerca de cuerpos de agua durante la noche.'
+async function cargarConocimiento() {
+  if (CONOCIMIENTO_CACHE) return CONOCIMIENTO_CACHE;
+  try {
+    const resp = await fetch('assets/data/etnocolombia-conocimiento.json');
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    CONOCIMIENTO_CACHE = await resp.json();
+    return CONOCIMIENTO_CACHE;
+  } catch (e) {
+    return null;
   }
-];
+}
 
 const ENTRADAS_BLOG = [
   {
-    titulo: 'El Hombre de Tequendama y los primeros pobladores',
+    titulo: 'El Hombre de Tequendama y El Abra: primeros pobladores',
     fecha: '2026-01-10',
-    resumen: 'Análisis de uno de los hallazgos más importantes del poblamiento temprano en el altiplano cundiboyacense.'
+    resumen: 'Análisis de los abrigos rocosos de la Sabana de Bogotá (~11.000 a ~12.400 años AP) investigados por Gonzalo Correal y Thomas van der Hammen.'
   },
   {
-    titulo: 'Pinturas de Chiribiquete: ¿cuántos años tienen realmente?',
+    titulo: 'Pinturas de Chiribiquete y La Lindosa: ¿qué dicen las dataciones?',
     fecha: '2026-01-05',
-    resumen: 'Revisión de los debates científicos y dataciones recientes en la Serranía de Chiribiquete.'
+    resumen: 'Revisión de los estudios del ICANH sobre el arte rupestre amazónico y las fechas tempranas de ocupación humana.'
   },
   {
-    titulo: 'Lenguas indígenas en peligro de extinción en Colombia',
+    titulo: 'Las 68 lenguas nativas de Colombia y la Ley 1381 de 2010',
     fecha: '2026-12-20',
-    resumen: 'Panorama del estado actual y los esfuerzos de revitalización de las lenguas tradicionales del país.'
+    resumen: 'Panorama de las 65 lenguas indígenas, 2 criollas (Creole y Palenquero) y el Romaní habladas en el territorio nacional.'
   }
 ];
 
@@ -97,30 +45,33 @@ function badgeTipo(tipo) {
   return { clase: 'badge-mito', texto: 'Mito o leyenda' };
 }
 
-function renderHallazgos() {
+function renderHallazgos(data) {
   const contenedor = document.getElementById('hallazgos-grid');
-  if (!contenedor) return;
-  contenedor.innerHTML = HALLAZGOS.map((h) => {
+  if (!contenedor || !data?.arqueologia_y_poblamiento) return;
+
+  contenedor.innerHTML = data.arqueologia_y_poblamiento.map((h) => {
     const badge = badgeEstado(h.estado);
     return `
       <article class="card">
         <h3>${h.nombre}</h3>
         <p><strong>Sitio:</strong> ${h.sitio}</p>
-        <p><strong>Antigüedad:</strong> ~${h.anosAprox} años AP</p>
+        <p><strong>Antigüedad:</strong> ${h.anosAprox.includes('Siglos') ? h.anosAprox : '~' + h.anosAprox + ' años AP'}</p>
         <p><strong>Evidencia:</strong> ${h.evidencia}</p>
         <p>${h.descripcion}</p>
         <div class="card-badges">
           <span class="badge ${badge.clase}">${badge.texto}</span>
+          ${h.fuente ? `<span class="source-tag">${h.fuente}</span>` : ''}
         </div>
       </article>
     `;
   }).join('');
 }
 
-function renderMitos() {
+function renderMitos(data) {
   const contenedor = document.getElementById('mitos-grid');
-  if (!contenedor) return;
-  contenedor.innerHTML = MITOS.map((m) => {
+  if (!contenedor || !data?.mitos_y_tradicion_oral) return;
+
+  contenedor.innerHTML = data.mitos_y_tradicion_oral.map((m) => {
     const est = badgeEstado(m.verificacion);
     const tip = badgeTipo(m.tipo);
     return `
@@ -147,6 +98,109 @@ function renderBlog() {
       <p style="font-size:0.84rem;color:#64748b;margin-top:auto;padding-top:0.5rem;">${e.fecha}</p>
     </article>
   `).join('');
+}
+
+function renderFuenteUniversal(data) {
+  const statsEl = document.getElementById('universal-stats');
+  const pueblosEl = document.getElementById('universal-pueblos');
+  const lenguasEl = document.getElementById('universal-lenguas');
+  const fuentesEl = document.getElementById('universal-fuentes');
+  if (!statsEl || !pueblosEl || !lenguasEl || !data) return;
+
+  const est = data.estadisticas_oficiales;
+  statsEl.innerHTML = `
+    <div class="stat-card">
+      <div class="stat-number">${est.pueblos_indigenas_cantidad}</div>
+      <div class="stat-label">Pueblos Indígenas</div>
+      <div class="stat-note">${est.poblacion_indigena.toLocaleString('es-CO')} personas (${est.porcentaje_indigena} nacional, DANE 2018)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">4,67 M</div>
+      <div class="stat-label">Población NARP</div>
+      <div class="stat-note">${est.poblacion_narp_estimada.toLocaleString('es-CO')} personas (${est.porcentaje_narp}) — Negra, Afro, Raizal y Palenquera</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">${est.lenguas_nativas_total}</div>
+      <div class="stat-label">Lenguas Nativas</div>
+      <div class="stat-note">${est.lenguas_indigenas} indígenas, ${est.lenguas_criollas} criollas y ${est.lengua_romani} romaní (Ley 1381/2010)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">${est.poblacion_rrom.toLocaleString('es-CO')}</div>
+      <div class="stat-label">Pueblo Rrom (Gitano)</div>
+      <div class="stat-note">Organizado en kumpanias tradicionales (DANE CNPV 2018)</div>
+    </div>
+  `;
+
+  let filtroActivo = 'todos';
+  let textoBusqueda = '';
+
+  const pintarPueblos = () => {
+    const q = textoBusqueda.trim().toLowerCase();
+    const filtrados = data.pueblos_y_culturas.filter((p) => {
+      const okCat = filtroActivo === 'todos' || p.categoria.toLowerCase().includes(filtroActivo);
+      const okTexto = !q || [p.nombre, p.region, p.lengua, p.saberes, p.categoria].some((c) => c.toLowerCase().includes(q));
+      return okCat && okTexto;
+    });
+
+    if (!filtrados.length) {
+      pueblosEl.innerHTML = '<div class="card"><p>No se encontraron registros que coincidan con tu búsqueda.</p></div>';
+      return;
+    }
+
+    pueblosEl.innerHTML = filtrados.map((p) => {
+      const badge = badgeEstado(p.estado);
+      return `
+        <article class="card">
+          <h3>${p.nombre}</h3>
+          <p><strong>Categoría:</strong> ${p.categoria}</p>
+          <p><strong>Región:</strong> ${p.region}</p>
+          <p><strong>Lengua:</strong> ${p.lengua}</p>
+          <p>${p.saberes}</p>
+          <div class="card-badges">
+            <span class="badge ${badge.clase}">${badge.texto}</span>
+            <span class="source-tag">${p.fuente}</span>
+          </div>
+        </article>
+      `;
+    }).join('');
+  };
+
+  pintarPueblos();
+
+  const inputBuscador = document.getElementById('universal-buscador');
+  if (inputBuscador) {
+    inputBuscador.addEventListener('input', (e) => {
+      textoBusqueda = e.target.value;
+      pintarPueblos();
+    });
+  }
+
+  document.querySelectorAll('.filter-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('activo'));
+      btn.classList.add('activo');
+      filtroActivo = btn.dataset.filter || 'todos';
+      pintarPueblos();
+    });
+  });
+
+  lenguasEl.innerHTML = data.familias_linguisticas.map((f) => `
+    <article class="card">
+      <h3>${f.familia}</h3>
+      <p><strong>Lenguas:</strong> ${f.ejemplos.join(', ')}</p>
+      <p><strong>Regiones:</strong> ${f.regiones.join(', ')}</p>
+    </article>
+  `).join('');
+
+  if (fuentesEl && data.metadata?.fuentes_principales) {
+    fuentesEl.innerHTML = data.metadata.fuentes_principales.map((f) => `
+      <article class="card">
+        <h3>${f.sigla}</h3>
+        <p>${f.nombre}</p>
+        <p style="margin-top:auto;padding-top:0.5rem;"><a href="${f.url}" target="_blank" rel="noopener noreferrer">Visitar fuente oficial →</a></p>
+      </article>
+    `).join('');
+  }
 }
 
 function initLightbox() {
@@ -177,9 +231,13 @@ function initLightbox() {
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderHallazgos();
-  renderMitos();
+document.addEventListener('DOMContentLoaded', async () => {
   renderBlog();
   initLightbox();
+  const data = await cargarConocimiento();
+  if (data) {
+    renderHallazgos(data);
+    renderMitos(data);
+    renderFuenteUniversal(data);
+  }
 });

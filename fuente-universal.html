@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fuente Universal de Etnocolombia: estadísticas oficiales del DANE, 68 lenguas nativas, pueblos indígenas, NARP, Rrom, arqueología ICANH y patrimonio UNESCO.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23065f46'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='38' font-weight='800' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+  <title>Fuente Universal - Etnocolombia</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo"><div class="logo-icon">E</div><span>Etnocolombia</span></a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="fuente-universal.html" class="nav-active">Fuente Universal</a></li>
+          <li><a href="poblamiento.html">Poblamiento Temprano</a></li>
+          <li><a href="mitos-leyendas.html">Mitos y Leyendas</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <h1>Fuente Universal de Conocimiento</h1>
+      <p>Base de datos abierta y verificada sobre los pueblos étnicos, lenguas nativas, arqueología y patrimonio cultural de Colombia.</p>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="json-banner">
+          <p><strong>Datos Abiertos (JSON):</strong> Toda esta información está estructurada para consulta pública, educativa o integración en aplicaciones.</p>
+          <a href="assets/data/etnocolombia-conocimiento.json" target="_blank" rel="noopener noreferrer" class="btn-primary">Ver / Descargar JSON</a>
+        </div>
+
+        <h2>Cifras Oficiales de Colombia</h2>
+        <p class="seccion-intro">Indicadores demográficos y lingüísticos consolidados a partir del CNPV 2018 (DANE) y la Ley 1381 de 2010 (Ministerio de las Culturas).</p>
+        <div class="stats-grid" id="universal-stats"></div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <h2>Pueblos y Culturas</h2>
+        <p class="seccion-intro">Explora pueblos indígenas, comunidades afrocolombianas, palenqueras, raizales y el pueblo Rrom.</p>
+
+        <div class="search-toolbar">
+          <input type="search" id="universal-buscador" class="search-input" placeholder="Buscar por pueblo, región, lengua o saber...">
+          <div class="filter-pills">
+            <button type="button" class="filter-pill activo" data-filter="todos">Todos</button>
+            <button type="button" class="filter-pill" data-filter="indígena">Indígenas</button>
+            <button type="button" class="filter-pill" data-filter="afro">Afro / Palenquero / Raizal</button>
+            <button type="button" class="filter-pill" data-filter="rrom">Rrom</button>
+          </div>
+        </div>
+
+        <div class="grid" id="universal-pueblos"></div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <h2>Familias Lingüísticas y Lenguas Nativas (68)</h2>
+        <p class="seccion-intro">Clasificación de las 65 lenguas indígenas en 13 familias y lenguas independientes, más 2 criollas (Creole y Palenquero) y 1 romaní.</p>
+        <div class="grid" id="universal-lenguas"></div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <h2>Fuentes Institucionales de Referencia</h2>
+        <div class="grid" id="universal-fuentes"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="grid">
+        <div>
+          <h4>Etnocolombia</h4>
+          <p>Registro educativo y cultural de los pueblos étnicos de Colombia.</p>
+        </div>
+        <div>
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="fuente-universal.html">Fuente Universal</a></li>
+            <li><a href="poblamiento.html">Poblamiento Temprano</a></li>
+            <li><a href="mitos-leyendas.html">Mitos y Leyendas</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="galeria.html">Galería</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li>contacto@etnocolombia.co</li>
+            <li>Colombia</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2027 Etnocolombia — Contenido de carácter educativo y cultural.</div>
+    </div>
+  </footer>
+
+  <div id="chat-widget" aria-hidden="true">
+    <div class="chat-header">
+      <div class="chat-status-dot"></div>
+      <span class="chat-header-title">Etnocolombia Asistente</span>
+      <span class="chat-header-badge">Consulta</span>
+      <button type="button" class="chat-minimize-btn" onclick="minimizarChat()" title="Minimizar chat" aria-label="Minimizar chat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+    </div>
+    <div class="chat-subheader">
+      <span>Asistente Etnocolombia</span>
+      <button type="button" class="chat-clear-btn" onclick="limpiarChat()">Nueva conversación</button>
+    </div>
+    <div id="chat-mensajes">
+      <div class="mensaje-asistente">
+        ¡Hola! Pregúntame sobre cifras del DANE, las 68 lenguas nativas, pueblos indígenas, NARP, Rrom, arqueología o mitos.
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+      <button type="button" id="btn-enviar" onclick="enviarMensaje()" title="Enviar mensaje" aria-label="Enviar mensaje">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+    </div>
+  </div>
+
+  <button type="button" id="chat-fab" onclick="abrirChat()" title="Abrir chat" aria-label="Abrir chat">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/chat.js"></script>
+</body>
+</html>
