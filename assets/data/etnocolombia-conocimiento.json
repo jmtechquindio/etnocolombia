@@ -116,7 +116,7 @@
       "categoria": "Afrocolombiano / Palenquero",
       "region": "Mahates, Bolívar",
       "lengua": "Ri Palengue / Palenquero (criolla de base española y léxico bantú)",
-      "saberes": "Primer pueblo libre de América, lumbalú (ritual fúnebre), música tradicional (bullerengue, son palenquero) y organización en kuagros. Obra Maestra UNESCO (2008).",
+      "saberes": "Primer pueblo libre de América, lumbalú (ritual fúnebre), música tradicional (bullerengue, son palenquero) y organización en kuagros. Patrimonio Inmaterial UNESCO (Proclamado 2005 / Inscrito 2008).",
       "estado": "verificado",
       "fuente": "UNESCO / DANE"
     },
@@ -152,20 +152,20 @@
     {
       "nombre": "Serranía de Chiribiquete y La Lindosa",
       "sitio": "Caquetá y Guaviare (Amazonía)",
-      "anosAprox": "19.000 - 21.000",
+      "anosAprox": "12.600 cal AP (La Lindosa) / hasta ~19.510 AP (Chiribiquete)",
       "evidencia": "Más de 75.000 pictogramas rupestres y suelos antropogénicos",
       "estado": "en_estudio",
-      "descripcion": "Patrimonio Mixto de la Humanidad UNESCO (2018). Investigaciones del ICANH documentan presencia humana temprana en bosque húmedo tropical y un complejo mural monumental.",
+      "descripcion": "Patrimonio Mixto UNESCO (2018). La Lindosa cuenta con fechas confirmadas de ~12.600 cal AP (Morcote-Ríos et al.), mientras Chiribiquete registra horizontes tentativos de 19.510 ± 240 AP (Castaño-Uribe y van der Hammen) aún en estudio.",
       "fuente": "ICANH / UNESCO"
     },
     {
       "nombre": "Pubenza",
       "sitio": "Tocaima, Valle del Magdalena, Cundinamarca",
-      "anosAprox": "16.400",
-      "evidencia": "Industria lítica y restos asociados a megafauna",
-      "estado": "verificado",
-      "descripcion": "Yacimiento en valle interandino bajo que aporta evidencia temprana de adaptación humana previa al Holoceno.",
-      "fuente": "ICANH"
+      "anosAprox": "16.400 ± 420",
+      "evidencia": "Lascas líticas y restos de megafauna (Haplomastodon)",
+      "estado": "en_estudio",
+      "descripcion": "Yacimiento investigado por Gonzalo Correal y Thomas van der Hammen. Su datación (16.400 ± 420 AP) y la asociación directa entre artefactos y megafauna siguen siendo objeto de debate científico.",
+      "fuente": "ICANH / Correal & van der Hammen"
     },
     {
       "nombre": "El Abra",
@@ -197,19 +197,19 @@
     {
       "nombre": "San Jacinto 1",
       "sitio": "Serranía de San Jacinto, Bolívar (Caribe)",
-      "anosAprox": "7.000 - 8.000",
+      "anosAprox": "5.940 - 5.190 (sin calibrar)",
       "evidencia": "Cerámica temprana con desgrasante de fibra vegetal",
       "estado": "verificado",
-      "descripcion": "Uno de los complejos alfareros más antiguos de Colombia y América, desarrollado por grupos seminómadas del Caribe.",
-      "fuente": "ICANH"
+      "descripcion": "Uno de los complejos alfareros más antiguos de Colombia y América, investigado por Augusto Oyuela-Caycedo y Renée Bonzani (~5.940 ± 60 a 5.190 ± 40 AP).",
+      "fuente": "ICANH / Oyuela-Caycedo"
     },
     {
       "nombre": "Monsú y Puerto Hormiga",
       "sitio": "Canal del Dique y Cartagena, Bolívar (Caribe)",
-      "anosAprox": "4.800 - 5.800",
+      "anosAprox": "5.800 - 4.500",
       "evidencia": "Concheros y vasijas cerámicas incisas",
       "estado": "verificado",
-      "descripcion": "Asentamientos tempranos de pescadores y recolectores de manglar investigados por Gerardo Reichel-Dolmatoff.",
+      "descripcion": "Asentamientos tempranos de pescadores y recolectores de manglar (Puerto Hormiga ~3090–2552 a. C.; Monsú ~IV milenio a. C.), investigados por Gerardo Reichel-Dolmatoff.",
       "fuente": "ICANH / Banrep"
     },
     {

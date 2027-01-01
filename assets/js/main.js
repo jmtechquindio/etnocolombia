@@ -24,7 +24,7 @@ const ENTRADAS_BLOG = [
   {
     titulo: 'San Jacinto 1, Puerto Hormiga y Monsú: cerámica temprana',
     fecha: '2026-01-08',
-    resumen: 'Evidencias de la alfarería más antigua de Colombia en el Caribe (~4.800 a ~8.000 años AP) documentadas por el ICANH y Banrep.'
+    resumen: 'Evidencias de la alfarería más antigua de Colombia en el Caribe (~5.940–5.190 AP en San Jacinto 1; ~5.000 AP en Puerto Hormiga) documentadas por el ICANH y Banrep.'
   },
   {
     titulo: 'Pinturas de Chiribiquete y La Lindosa: ¿qué dicen las dataciones?',
@@ -60,7 +60,7 @@ function renderHallazgos(data) {
       <article class="card">
         <h3>${h.nombre}</h3>
         <p><strong>Sitio:</strong> ${h.sitio}</p>
-        <p><strong>Antigüedad:</strong> ${h.anosAprox.includes('Siglos') ? h.anosAprox : '~' + h.anosAprox + ' años AP'}</p>
+        <p><strong>Antigüedad:</strong> ${(h.anosAprox.includes('Siglos') || h.anosAprox.includes('AP')) ? h.anosAprox : '~' + h.anosAprox + ' años AP'}</p>
         <p><strong>Evidencia:</strong> ${h.evidencia}</p>
         <p>${h.descripcion}</p>
         <div class="card-badges">
