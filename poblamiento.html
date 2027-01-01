@@ -1,125 +1,129 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Poblamiento Temprano - Etnocolombia</title>
-<link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hallazgos arqueológicos y línea de tiempo del poblamiento temprano en Colombia: El Abra, Hombre de Tequendama y Chiribiquete.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23065f46'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='38' font-weight='800' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+  <title>Poblamiento Temprano - Etnocolombia</title>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<header>
-  <div class="nav-container">
-    <div class="logo"><div class="logo-icon">E</div><span>Etnocolombia</span></div>
-    <nav>
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="poblamiento.html" style="color:#065f46;">Poblamiento Temprano</a></li>
-        <li><a href="mitos-leyendas.html">Mitos y Leyendas</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="galeria.html">Galería</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo"><div class="logo-icon">E</div><span>Etnocolombia</span></a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="poblamiento.html" class="nav-active">Poblamiento Temprano</a></li>
+          <li><a href="mitos-leyendas.html">Mitos y Leyendas</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-<section class="hero" style="background:linear-gradient(135deg,#065f46 0%,#047857 100%);color:white;padding:3rem 2rem;text-align:center;">
-  <h1>Poblamiento Temprano</h1>
-  <p>Hombre de Tequendama, pictogramas de Chiribiquete y los primeros habitantes de Colombia</p>
-</section>
+  <main>
+    <section class="hero hero-compact">
+      <h1>Poblamiento Temprano</h1>
+      <p>El Abra, Hombre de Tequendama, pictogramas de Chiribiquete y los primeros habitantes de Colombia.</p>
+    </section>
 
-<section class="seccion">
-  <h2>Hallazgos Arqueológicos</h2>
-  <div class="grid" id="hallazgos-grid">
-    <div class="card">
-      <h3>Hombre de Tequendama</h3>
-      <p><strong>Sitio:</strong> Abrigo de Tequendama, Cundinamarca</p>
-      <p><strong>Antigüedad:</strong> ~11,000 años AP</p>
-      <p><strong>Evidencia:</strong> Osamenta</p>
-      <span class="badge" style="background:#16a34a;color:white;padding:4px 8px;border-radius:4px;font-size:0.75rem;">Verificado</span>
-    </div>
-    <div class="card">
-      <h3>Pictogramas de Chiribiquete</h3>
-      <p><strong>Sitio:</strong> Parque Nacional Natural Serranía de Chiribiquete, Guaviare</p>
-      <p><strong>Antigüedad:</strong> ~20,000 años AP</p>
-      <p><strong>Evidencia:</strong> Pictograma</p>
-      <span class="badge" style="background:#ca8a04;color:white;padding:4px 8px;border-radius:4px;font-size:0.75rem;">En estudio</span>
-    </div>
-    <div class="card">
-      <h3>Higuerón 1</h3>
-      <p><strong>Sitio:</strong> Higuerón, Antioquia</p>
-      <p><strong>Antigüedad:</strong> ~12,000 años AP</p>
-      <p><strong>Evidencia:</strong> Osamenta</p>
-      <span class="badge" style="background:#16a34a;color:white;padding:4px 8px;border-radius:4px;font-size:0.75rem;">Verificado</span>
-    </div>
-  </div>
-</section>
+    <section class="seccion">
+      <div class="container">
+        <h2>Hallazgos Arqueológicos</h2>
+        <p class="seccion-intro">Cada registro incluye su estado de verificación documental.</p>
+        <div class="grid" id="hallazgos-grid"></div>
+      </div>
+    </section>
 
-<section class="seccion">
-  <h2>Mapa Cronológico</h2>
-  <div class="grid" id="cronolinea">
-    <div class="card">
-      <h3>20,000 años AP</h3>
-      <p>Pictogramas de Chiribiquete - Guaviare</p>
-      <p>Pinturas rupestres que podrían ser de las más antiguas de América.</p>
-    </div>
-    <div class="card">
-      <h3>12,000 años AP</h3>
-      <p>Higuerón 1 - Antioquia</p>
-      <p>Restos humanos asociados a contexto precerámico en el Valle de Aburrá.</p>
-    </div>
-    <div class="card">
-      <h3>11,000 años AP</h3>
-      <p>Hombre de Tequendama - Cundinamarca</p>
-      <p>Uno de los hallazgos humanos más antiguos de Colombia.</p>
-    </div>
-  </div>
-</section>
+    <section class="seccion">
+      <div class="container">
+        <h2>Mapa Cronológico</h2>
+        <div class="grid" id="cronolinea">
+          <article class="card">
+            <h3>~20.000 años AP</h3>
+            <p><strong>Pictogramas de Chiribiquete</strong> — Guaviare / Caquetá</p>
+            <p>Pinturas rupestres cuya antigüedad exacta continúa siendo objeto de debate y estudio científico.</p>
+          </article>
+          <article class="card">
+            <h3>~12.400 años AP</h3>
+            <p><strong>El Abra</strong> — Cundinamarca</p>
+            <p>Evidencia temprana de ocupación humana en abrigos rocosos del altiplano cundiboyacense.</p>
+          </article>
+          <article class="card">
+            <h3>~11.000 años AP</h3>
+            <p><strong>Hombre de Tequendama</strong> — Cundinamarca</p>
+            <p>Uno de los conjuntos de restos humanos precerámicos más estudiados de Colombia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<footer>
-  <div class="container">
-    <div class="grid">
-      <div><h4>Etnocolombia</h4><p>Registro de pueblos étnicos de Colombia.</p></div>
-      <div><h4>Enlaces</h4><ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-      </ul></div>
+  <footer>
+    <div class="container">
+      <div class="grid">
+        <div>
+          <h4>Etnocolombia</h4>
+          <p>Registro educativo y cultural de los pueblos étnicos de Colombia.</p>
+        </div>
+        <div>
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="poblamiento.html">Poblamiento Temprano</a></li>
+            <li><a href="mitos-leyendas.html">Mitos y Leyendas</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="galeria.html">Galería</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li>contacto@etnocolombia.co</li>
+            <li>Colombia</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2027 Etnocolombia — Contenido de carácter educativo y cultural.</div>
     </div>
-    <div style="text-align:center; margin-top:2rem; font-size:0.8rem; color:#94a3b8;">© 2027 Etnocolombia</div>
-  </div>
-</footer>
+  </footer>
 
-<div id="chat-widget" aria-hidden="true">
-  <div class="chat-header">
-    <div class="chat-status-dot"></div>
-    <span class="chat-header-title">Etnocolombia Asistente</span>
-    <span class="chat-header-badge">IA Gratis</span>
-    <button type="button" class="chat-minimize-btn" onclick="minimizarChat()" title="Minimizar chat" aria-label="Minimizar chat">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-    </button>
-  </div>
-  <div class="chat-subheader">
-    <span>Asistente Etnocolombia</span>
-    <button type="button" class="chat-clear-btn" onclick="limpiarChat()">Nueva conversación</button>
-  </div>
-  <div id="chat-mensajes">
-    <div class="mensaje-asistente">
-      ¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre el poblamiento temprano, Tequendama, Chiribiquete, y los primeros habitantes de Colombia.
+  <div id="chat-widget" aria-hidden="true">
+    <div class="chat-header">
+      <div class="chat-status-dot"></div>
+      <span class="chat-header-title">Etnocolombia Asistente</span>
+      <span class="chat-header-badge">Consulta</span>
+      <button type="button" class="chat-minimize-btn" onclick="minimizarChat()" title="Minimizar chat" aria-label="Minimizar chat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+    </div>
+    <div class="chat-subheader">
+      <span>Asistente Etnocolombia</span>
+      <button type="button" class="chat-clear-btn" onclick="limpiarChat()">Nueva conversación</button>
+    </div>
+    <div id="chat-mensajes">
+      <div class="mensaje-asistente">
+        ¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre el poblamiento temprano, Tequendama, El Abra o Chiribiquete.
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+      <button type="button" id="btn-enviar" onclick="enviarMensaje()" title="Enviar mensaje" aria-label="Enviar mensaje">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
     </div>
   </div>
-  <div class="chat-input-area">
-    <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
-    <button type="button" id="btn-enviar" onclick="enviarMensaje()" title="Enviar mensaje" aria-label="Enviar mensaje">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-    </button>
-  </div>
-</div>
 
-<button type="button" id="chat-fab" onclick="abrirChat()" title="Abrir chat" aria-label="Abrir chat">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-</button>
+  <button type="button" id="chat-fab" onclick="abrirChat()" title="Abrir chat" aria-label="Abrir chat">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  </button>
 
-<script src="assets/js/chat.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/chat.js"></script>
 </body>
 </html>

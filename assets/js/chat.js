@@ -1,8 +1,70 @@
 // Chat Widget - Etnocolombia IA
-// Conecta a tu FreeLLMAPI en http://localhost:8000/v1/chat/completions
-// Para producción, cambia la URL por tu servidor desplegado (Render, Railway, etc.)
+// En desarrollo local intenta conectar a FreeLLMAPI en http://localhost:8000/v1/chat/completions.
+// En GitHub Pages (HTTPS) responde con una base de conocimiento educativa local para evitar bloqueos de contenido mixto.
 
 const CHAT_API_URL = 'http://localhost:8000/v1/chat/completions';
+
+const RESPUESTAS_LOCALES = [
+  {
+    claves: ['wayuu', 'guajira', 'mochila'],
+    respuesta: 'El pueblo Wayuu habita principalmente la península de La Guajira (Colombia y Venezuela). Son reconocidos por su tejido tradicional de mochilas y chinchorros, cuyos diseños geométricos (kanaas) transmiten historias, clan y relación con el territorio.'
+  },
+  {
+    claves: ['zenu', 'zenú', 'caña flecha', 'sombrero', 'vueltiao', 'cordoba', 'córdoba'],
+    respuesta: 'El pueblo Zenú, asentado principalmente en Córdoba y Sucre, es célebre por el trabajo en caña flecha y la elaboración del sombrero vueltiao, símbolo cultural de Colombia elaborado mediante trenzado geométrico.'
+  },
+  {
+    claves: ['embera', 'emberá', 'choco', 'chocó', 'okama'],
+    respuesta: 'El pueblo Emberá habita en distintas regiones del país, incluyendo el Chocó y el Eje Cafetero. Entre sus expresiones culturales destacan el tejido en chaquiras (okama), la cestería en fibras naturales y su relación profunda con los ríos y la selva.'
+  },
+  {
+    claves: ['arhuaco', 'sierra nevada', 'ika', 'kogui'],
+    respuesta: 'Los Arhuacos (Ika) viven en la Sierra Nevada de Santa Marta. Sus mochilas tradicionales tejidas en lana natural, fique o algodón simbolizan el pensamiento y la conexión espiritual con la naturaleza.'
+  },
+  {
+    claves: ['tequendama', 'poblamiento', 'abra'],
+    respuesta: 'Los abrigos rocosos de El Abra (~12.400 años AP) y Tequendama (~11.000 años AP), en Cundinamarca, son referencias fundamentales para estudiar el poblamiento temprano en Colombia.'
+  },
+  {
+    claves: ['chiribiquete', 'pictograma', 'pintura', 'rupestre', 'guaviare'],
+    respuesta: 'La Serranía de Chiribiquete alberga uno de los conjuntos de arte rupestre más extensos de América. Las dataciones exactas de sus distintos paneles continúan en estudio por parte de arqueólogos e investigadores.'
+  },
+  {
+    claves: ['mohan', 'mohán'],
+    respuesta: 'El Mohán es un relato de la tradición oral de las comunidades ribereñas del Magdalena y Cauca. Se describe como un ser guardián de los ríos que protege las aguas.'
+  },
+  {
+    claves: ['madremonte'],
+    respuesta: 'La Madremonte es una figura tradicional de los bosques y montañas colombianas, asociada al cuidado de la selva y al respeto por la naturaleza.'
+  },
+  {
+    claves: ['caiman', 'caimán', 'plato'],
+    respuesta: 'El Hombre Caimán es una leyenda popular de Plato, Magdalena, que relata la transformación de un hombre en caimán a orillas del río Magdalena.'
+  },
+  {
+    claves: ['llorona'],
+    respuesta: 'La Llorona forma parte de la tradición oral de varias regiones de Colombia y América Latina, generalmente asociada a ríos o quebradas en horas nocturnas.'
+  },
+  {
+    claves: ['hola', 'buenas', 'saludos'],
+    respuesta: '¡Hola! Puedo contarte sobre los pueblos Wayuu, Zenú, Emberá y Arhuaco, el poblamiento temprano (Tequendama, El Abra, Chiribiquete) o mitos y leyendas colombianas. ¿Qué tema te interesa?'
+  }
+];
+
+function obtenerRespuestaLocal(texto) {
+  const normalizado = texto.toLowerCase();
+  for (const item of RESPUESTAS_LOCALES) {
+    if (item.claves.some((clave) => normalizado.includes(clave))) {
+      return item.respuesta;
+    }
+  }
+  return 'En la versión web pública estoy usando modo de consulta local. Puedes preguntarme por Wayuu, Zenú, Emberá, Arhuaco, Tequendama, El Abra, Chiribiquete, El Mohán, La Madremonte, El Hombre Caimán o La Llorona.';
+}
+
+function esEntornoLocal() {
+  const host = window.location.hostname;
+  return host === 'localhost' || host === '127.0.0.1' || window.location.protocol === 'file:';
+}
 
 function abrirChat() {
   const widget = document.getElementById('chat-widget');
@@ -29,7 +91,6 @@ function minimizarChat() {
 function toggleChat() {
   const widget = document.getElementById('chat-widget');
   if (!widget) return;
-
   if (widget.classList.contains('chat-abierto')) {
     minimizarChat();
   } else {
@@ -55,6 +116,14 @@ async function enviarMensaje() {
   mensajes.appendChild(estado);
   mensajes.scrollTop = mensajes.scrollHeight;
 
+  if (!esEntornoLocal()) {
+    setTimeout(() => {
+      document.getElementById('estado-typing')?.remove();
+      agregarMensaje(obtenerRespuestaLocal(texto), 'asistente');
+    }, 300);
+    return;
+  }
+
   try {
     const respuesta = await fetch(CHAT_API_URL, {
       method: 'POST',
@@ -75,13 +144,13 @@ async function enviarMensaje() {
     if (!respuesta.ok) throw new Error('Error del servidor: ' + respuesta.status);
 
     const data = await respuesta.json();
-    const textoRespuesta = data.choices?.[0]?.message?.content || 'Lo siento, no pude generar una respuesta.';
+    const textoRespuesta = data.choices?.[0]?.message?.content || obtenerRespuestaLocal(texto);
 
     document.getElementById('estado-typing')?.remove();
     agregarMensaje(textoRespuesta, 'asistente');
   } catch (e) {
     document.getElementById('estado-typing')?.remove();
-    agregarMensaje('No pude conectar con el servidor de IA en este momento. Asegúrate de que FreeLLMAPI esté corriendo en http://localhost:8000 o configura la URL correcta en assets/js/chat.js.', 'asistente');
+    agregarMensaje(obtenerRespuestaLocal(texto), 'asistente');
   }
 }
 
@@ -101,7 +170,7 @@ function limpiarChat() {
   if (!contenedor) return;
   contenedor.innerHTML = `
     <div class="mensaje-asistente">
-      ¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre pueblos étnicos, poblamiento temprano, Hombre de Tequendama, pictogramas de Chiribiquete, lenguas indígenas, saberes tradicionales, arqueología y cultura.
+      ¡Hola! Soy tu asistente de <strong>Etnocolombia</strong>. Pregúntame sobre pueblos étnicos, poblamiento temprano, Hombre de Tequendama, pictogramas de Chiribiquete, mitos y leyendas.
     </div>
   `;
 }
