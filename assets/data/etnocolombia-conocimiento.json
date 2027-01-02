@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "nombre": "Fuente Interna de Conocimiento - Etnocolombia",
-    "version": "3.0.0",
+    "nombre": "Base Interna de Conocimiento - Etnocolombia",
+    "version": "4.0.0",
     "ultima_actualizacion": "2027-01-01",
     "idioma": "es-CO",
-    "descripcion": "Base de conocimiento estructurada sobre pueblos étnicos, lenguas nativas, poblamiento temprano, culturas prehispánicas, mitos por etnias/regiones y patrimonio de Colombia.",
+    "descripcion": "Base de conocimiento estructurada a partir de 6 bloques de fuentes institucionales y comunitarias: DANE/MinInterior/ANT, ICANH/Museo del Oro, MinCulturas/ICC, UNESCO/Artesanías de Colombia, Biblioteca Nacional/Señal Memoria y ONIC/OPIAC/CRIC/CIT/PCN.",
     "fuentes_principales": [
-      { "sigla": "DANE", "nombre": "Departamento Administrativo Nacional de Estadística - CNPV 2018", "url": "https://www.dane.gov.co" },
-      { "sigla": "MinCulturas", "nombre": "Ministerio de las Culturas, las Artes y los Saberes - Ley 1381 de 2010", "url": "https://www.mincultura.gov.co" },
-      { "sigla": "ICANH", "nombre": "Instituto Colombiano de Antropología e Historia", "url": "https://www.icanh.gov.co" },
-      { "sigla": "Museo del Oro", "nombre": "Museo del Oro - Banco de la República de Colombia", "url": "https://www.banrepcultural.org" },
-      { "sigla": "UNESCO", "nombre": "Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura", "url": "https://whc.unesco.org" },
-      { "sigla": "ICC", "nombre": "Instituto Caro y Cuervo", "url": "https://www.caroycuervo.gov.co" }
+      { "bloque": "Demografía y Territorios", "sigla": "DANE / MinInterior / ANT", "nombre": "DANE CNPV 2018, Ministerio del Interior y Agencia Nacional de Tierras", "url": "https://www.dane.gov.co" },
+      { "bloque": "Arqueología y Poblamiento", "sigla": "ICANH / Banrep", "nombre": "Instituto Colombiano de Antropología e Historia y Museo del Oro (Banco de la República)", "url": "https://www.icanh.gov.co" },
+      { "bloque": "Lenguas Nativas", "sigla": "MinCulturas / ICC", "nombre": "Ministerio de las Culturas (Ley 1381/2010) e Instituto Caro y Cuervo", "url": "https://www.caroycuervo.gov.co" },
+      { "bloque": "Patrimonio y Oficios", "sigla": "UNESCO / Artesanías de Colombia", "nombre": "Listas de Patrimonio UNESCO y Artesanías de Colombia (PES y Denominaciones de Origen)", "url": "https://whc.unesco.org" },
+      { "bloque": "Tradición Oral y Memoria", "sigla": "BNC / Señal Memoria", "nombre": "Biblioteca Nacional de Colombia, Señal Memoria (RTVC) y Archivo General de la Nación", "url": "https://www.bibliotecanacional.gov.co" },
+      { "bloque": "Organizaciones Propias", "sigla": "ONIC / OPIAC / CRIC / CIT / PCN", "nombre": "Organizaciones representativas de pueblos indígenas y comunidades negras", "url": "https://www.onic.org.co" }
     ]
   },
   "estadisticas_oficiales": {
@@ -29,8 +29,57 @@
     "lenguas_indigenas": 65,
     "lenguas_criollas": 2,
     "lengua_romani": 1,
-    "familias_linguisticas_indigenas": 13
+    "familias_linguisticas_indigenas": 13,
+    "estado": "verificado",
+    "fuente": "DANE CNPV 2018 / MinCulturas"
   },
+  "organizaciones_y_territorios": [
+    {
+      "sigla": "ONIC",
+      "nombre": "Organización Nacional Indígena de Colombia",
+      "ambito": "Nacional (fundada en 1980)",
+      "rol": "Autoridad de gobierno indígena nacional que articula la defensa territorial, cultural y autonómica de los pueblos indígenas.",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "ONIC"
+    },
+    {
+      "sigla": "OPIAC",
+      "nombre": "Organización de los Pueblos Indígenas de la Amazonía Colombiana",
+      "ambito": "Región Amazónica",
+      "rol": "Representa a los pueblos indígenas amazónicos en la protección de la selva, la biodiversidad y sus derechos colectivos.",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "OPIAC"
+    },
+    {
+      "sigla": "CRIC",
+      "nombre": "Consejo Regional Indígena del Cauca",
+      "ambito": "Cauca (fundado en 1971)",
+      "rol": "Organización pionera en recuperación de tierras ancestrales, educación propia, Guardia Indígena y jurisdicción especial.",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "CRIC / ONIC"
+    },
+    {
+      "sigla": "PCN",
+      "nombre": "Proceso de Comunidades Negras",
+      "ambito": "Nacional (énfasis Pacífico y Caribe)",
+      "rol": "Espacio de coordinación de comunidades afrodescendientes en defensa del territorio ancestral y la Ley 70 de 1993.",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "PCN"
+    },
+    {
+      "sigla": "Resguardos y Consejos Comunitarios",
+      "nombre": "Propiedad Colectiva Étnica (Resguardos Indígenas y Consejos Comunitarios)",
+      "ambito": "Nacional (MinInterior / ANT / Ley 70 de 1993)",
+      "rol": "Figuras jurídicas de propiedad colectiva inalienable, imprescriptible e inembargable con autoridades y gobierno propio.",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "MinInterior / ANT"
+    }
+  ],
   "familias_linguisticas": [
     { "familia": "Arawak", "ejemplos": ["Wayuunaiki", "Achagua", "Curripaco", "Piapoco"], "regiones": ["Caribe", "Orinoquía", "Amazonía"] },
     { "familia": "Chibcha", "ejemplos": ["Ika (Arhuaco)", "Kogui", "Damana", "Uwa", "Barí"], "regiones": ["Sierra Nevada de Santa Marta", "Catatumbo", "Andes Orientales"] },
@@ -51,9 +100,10 @@
     {
       "nombre": "Wayuu",
       "categoria": "Indígena",
-      "region": "Península de La Guajira",
+      "region": "Península de La Guajira (Caribe)",
       "lengua": "Wayuunaiki (familia Arawak)",
       "saberes": "Tejido tradicional de mochilas y chinchorros con diseños kanaas, derecho consuetudinario (palabrero) reconocido por UNESCO.",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "fuente": "DANE CNPV 2018 / UNESCO"
     },
@@ -63,15 +113,17 @@
       "region": "Córdoba y Sucre (Caribe)",
       "lengua": "Español (en proceso de recuperación lingüística)",
       "saberes": "Trenzado en caña flecha y elaboración del sombrero vueltiao (Símbolo Cultural de la Nación, Ley 908 de 2004), ingeniería hidráulica prehispánica en la depresión momposina.",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "fuente": "DANE CNPV 2018 / MinCulturas"
     },
     {
       "nombre": "Nasa (Páez)",
       "categoria": "Indígena",
-      "region": "Cauca, Valle del Cauca, Huila y Tolima",
+      "region": "Cauca, Valle del Cauca, Huila y Tolima (Andina)",
       "lengua": "Nasa Yuwe (lengua independiente)",
       "saberes": "Guardia Indígena, medicina tradicional thë' wala, tejido de chumbes y chigras, organización comunitaria en resguardos.",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "fuente": "DANE CNPV 2018 / CRIC"
     },
@@ -81,42 +133,77 @@
       "region": "Nariño y Putumayo (Andes del Sur)",
       "lengua": "Español (con léxico ancestral quechua y pasto)",
       "saberes": "Chagra andina, calendario solar y lunar, tejido en guanga y música tradicional andina.",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "fuente": "DANE CNPV 2018"
     },
     {
       "nombre": "Emberá",
       "categoria": "Indígena",
-      "region": "Chocó, Antioquia, Risaralda, Caldas, Córdoba",
+      "region": "Chocó, Antioquia, Risaralda, Caldas, Córdoba (Pacífico / Andina)",
       "lengua": "Emberá (familia Chocó)",
       "saberes": "Pintura corporal con kipará (jagua), collares okama en chaquiras, cestería en fibras vegetales (werregue/iraca), tallado en madera y medicina espiritual del Jaibaná.",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "fuente": "MinCulturas / ONIC"
     },
     {
       "nombre": "Arhuaco (Ika)",
       "categoria": "Indígena",
-      "region": "Sierra Nevada de Santa Marta (Cesar, Magdalena, La Guajira)",
+      "region": "Sierra Nevada de Santa Marta (Caribe)",
       "lengua": "Ika (familia Chibcha)",
       "saberes": "Sistema de conocimiento ancestral de los Mamos (Patrimonio Inmaterial UNESCO 2022 junto a Kogui, Wiwa y Kankuamo) y mochilas en lana natural.",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
-      "fuente": "UNESCO / MinCulturas"
+      "fuente": "UNESCO / CIT"
     },
     {
       "nombre": "Kogui",
       "categoria": "Indígena",
-      "region": "Sierra Nevada de Santa Marta (Magdalena, La Guajira, Cesar)",
+      "region": "Sierra Nevada de Santa Marta (Caribe)",
       "lengua": "Kogui / Kougian (familia Chibcha)",
       "saberes": "Ley de Origen y cuidado espiritual del territorio (Aluna), tejido tradicional en algodón y fique.",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
-      "fuente": "UNESCO / ONIC"
+      "fuente": "UNESCO / CIT / ONIC"
+    },
+    {
+      "nombre": "Sikuani",
+      "categoria": "Indígena",
+      "region": "Vichada y Meta (Orinoquía / Llanos Orientales)",
+      "lengua": "Sikuani (familia Guahibo)",
+      "saberes": "Pueblo más numeroso de la Orinoquía; horticultura itinerante, pesca, cestería en guarumo y cosmogonía ligada a Kuwei.",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "DANE CNPV 2018 / ONIC"
+    },
+    {
+      "nombre": "U'wa (Tunebo)",
+      "categoria": "Indígena",
+      "region": "Boyacá, Arauca, Norte de Santander y Santander",
+      "lengua": "Uw cuwa (familia Chibcha)",
+      "saberes": "Defensa espiritual y pacífica de su territorio sagrado (Kajka-Ika) y cantos rituales de equilibrio ambiental.",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "ONIC / MinInterior"
+    },
+    {
+      "nombre": "Nukak",
+      "categoria": "Indígena",
+      "region": "Guaviare y sur del Meta (Amazonía / Orinoquía)",
+      "lengua": "Nukak (familia Makú / Puinave-Kakua)",
+      "saberes": "Pueblo de tradición nómada cazadora-recolectora en selva de transición; en situación de alta vulnerabilidad y protección especial.",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "ONIC / OPIAC / MinCulturas"
     },
     {
       "nombre": "Palenquero (San Basilio de Palenque)",
       "categoria": "Afrocolombiano / Palenquero",
-      "region": "Mahates, Bolívar",
+      "region": "Mahates, Bolívar (Caribe)",
       "lengua": "Ri Palengue / Palenquero (criolla de base española y léxico bantú)",
       "saberes": "Primer pueblo libre de América, lumbalú (ritual fúnebre), música tradicional (bullerengue, son palenquero) y organización en kuagros. Patrimonio Inmaterial UNESCO (Proclamado 2005 / Inscrito 2008).",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "fuente": "UNESCO / DANE"
     },
@@ -126,17 +213,57 @@
       "region": "Archipiélago de San Andrés, Providencia y Santa Catalina",
       "lengua": "Creole / Kriol (base inglesa) y español",
       "saberes": "Arquitectura tradicional isleña en madera, navegación, cocina del mar (rundown) y tradición musical calipso, mento y schottische.",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "fuente": "DANE / MinCulturas"
     },
     {
       "nombre": "Pueblo Rrom (Gitano)",
       "categoria": "Rrom",
-      "region": "Kumpanias en ciudades como Bogotá, Girón, Cúcuta, Sahagún, Pasto",
+      "region": "Kumpanias en Bogotá, Girón, Cúcuta, Sahagún, Pasto",
       "lengua": "Romaní (Romanés)",
       "saberes": "Organización social en kumpanias, justicia interna (kriss romaní), forja tradicional y transmisión oral.",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "fuente": "DANE CNPV 2018 / MinCulturas"
+    }
+  ],
+  "artes_y_oficios": [
+    {
+      "nombre": "Barniz de Pasto (Mopa-Mopa)",
+      "region": "Pasto (Nariño) y piedemonte amazónico (Putumayo)",
+      "tecnica": "Láminas teñidas de resina vegetal del arbusto Elaeagia pastoensis aplicadas sobre madera tallada.",
+      "reconocimiento": "Patrimonio Cultural Inmaterial UNESCO (Salvaguardia Urgente, 2020).",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "UNESCO / Artesanías de Colombia"
+    },
+    {
+      "nombre": "Cerámica Negra de La Chamba",
+      "region": "El Guamo, Tolima (Valle del Magdalena)",
+      "tecnica": "Alfarería modelada a mano, bruñida con piedra de río y cocida al aire libre para lograr tonos negros lustrosos y rojos.",
+      "reconocimiento": "Denominación de Origen protegida.",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "Artesanías de Colombia"
+    },
+    {
+      "nombre": "Cestería en Werregue",
+      "region": "Chocó (Pacífico colombiano)",
+      "tecnica": "Tejido en espiral con fibras de palma Astrocaryum standleyanum de comunidades Wounaan y Emberá; tan tupido que retiene líquidos.",
+      "reconocimiento": "Denominación de Origen protegida.",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "Artesanías de Colombia"
+    },
+    {
+      "nombre": "Trenzado en Caña Flecha (Sombrero Vueltiao)",
+      "region": "Córdoba y Sucre (Caribe)",
+      "tecnica": "Tejido geométrico de fibra de Gynerium sagittatum del pueblo Zenú.",
+      "reconocimiento": "Símbolo Cultural de la Nación (Ley 908/2004) y Plan Especial de Salvaguardia (PES).",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "MinCulturas / Artesanías de Colombia"
     }
   ],
   "culturas_museo_oro": [
@@ -154,6 +281,7 @@
       "sitio": "Caquetá y Guaviare (Amazonía)",
       "anosAprox": "12.600 cal AP (La Lindosa) / hasta ~19.510 AP (Chiribiquete)",
       "evidencia": "Más de 75.000 pictogramas rupestres y suelos antropogénicos",
+      "tipo": "hecho_documentado",
       "estado": "en_estudio",
       "descripcion": "Patrimonio Mixto UNESCO (2018). La Lindosa cuenta con fechas confirmadas de ~12.600 cal AP (Morcote-Ríos et al.), mientras Chiribiquete registra horizontes tentativos de 19.510 ± 240 AP (Castaño-Uribe y van der Hammen) aún en estudio.",
       "fuente": "ICANH / UNESCO"
@@ -163,6 +291,7 @@
       "sitio": "Tocaima, Valle del Magdalena, Cundinamarca",
       "anosAprox": "16.400 ± 420",
       "evidencia": "Lascas líticas y restos de megafauna (Haplomastodon)",
+      "tipo": "hecho_documentado",
       "estado": "en_estudio",
       "descripcion": "Yacimiento investigado por Gonzalo Correal y Thomas van der Hammen. Su datación (16.400 ± 420 AP) y la asociación directa entre artefactos y megafauna siguen siendo objeto de debate científico.",
       "fuente": "ICANH / Correal & van der Hammen"
@@ -172,6 +301,7 @@
       "sitio": "Zipaquirá y Tocancipá, Cundinamarca",
       "anosAprox": "12.400",
       "evidencia": "Abrigos rocosos y artefactos líticos",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "descripcion": "Referente clásico del Paleoindio colombiano investigado por Gonzalo Correal y Thomas van der Hammen.",
       "fuente": "ICANH"
@@ -181,6 +311,7 @@
       "sitio": "Tocancipá, Sabana de Bogotá",
       "anosAprox": "11.740",
       "evidencia": "Herramientas líticas asociadas a megafauna (mastodonte y caballo americano)",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "descripcion": "Sitio al aire libre que demuestra la interacción temprana entre grupos humanos y fauna pleistocénica extinta.",
       "fuente": "ICANH"
@@ -190,6 +321,7 @@
       "sitio": "Soacha, Cundinamarca",
       "anosAprox": "11.000",
       "evidencia": "Osamentas humanas, entierros y herramientas líticas",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "descripcion": "Secuencia estratigráfica continua desde la transición Pleistoceno-Holoceno en abrigos rocosos de la Sabana de Bogotá.",
       "fuente": "ICANH"
@@ -199,6 +331,7 @@
       "sitio": "Serranía de San Jacinto, Bolívar (Caribe)",
       "anosAprox": "5.940 - 5.190 (sin calibrar)",
       "evidencia": "Cerámica temprana con desgrasante de fibra vegetal",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "descripcion": "Uno de los complejos alfareros más antiguos de Colombia y América, investigado por Augusto Oyuela-Caycedo y Renée Bonzani (~5.940 ± 60 a 5.190 ± 40 AP).",
       "fuente": "ICANH / Oyuela-Caycedo"
@@ -208,6 +341,7 @@
       "sitio": "Canal del Dique y Cartagena, Bolívar (Caribe)",
       "anosAprox": "5.800 - 4.500",
       "evidencia": "Concheros y vasijas cerámicas incisas",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "descripcion": "Asentamientos tempranos de pescadores y recolectores de manglar (Puerto Hormiga ~3090–2552 a. C.; Monsú ~IV milenio a. C.), investigados por Gerardo Reichel-Dolmatoff.",
       "fuente": "ICANH / Banrep"
@@ -217,6 +351,7 @@
       "sitio": "San Agustín e Isnos, Huila",
       "anosAprox": "Siglos I - VIII d. C.",
       "evidencia": "Esculturas megalíticas y centros ceremoniales",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "descripcion": "Patrimonio Mundial UNESCO (1995). El mayor conjunto de monumentos religiosos y estatuaria lítica prehispánica de Sudamérica.",
       "fuente": "UNESCO / ICANH"
@@ -226,6 +361,7 @@
       "sitio": "Inzá, Cauca",
       "anosAprox": "Siglos VI - X d. C.",
       "evidencia": "Hipogeos (tumbas subterráneas policromadas)",
+      "tipo": "hecho_documentado",
       "estado": "verificado",
       "descripcion": "Patrimonio Mundial UNESCO (1995). Cámaras funerarias monumentales excavadas en roca volcánica con decoración geométrica.",
       "fuente": "UNESCO / ICANH"
@@ -239,6 +375,7 @@
       "pueblo": "Pueblo Wayúu (La Guajira)",
       "tipo": "tradicion_oral",
       "verificacion": "no_verificado",
+      "fuente": "Instituto Caro y Cuervo / Tradición oral Wayúu",
       "descripcion": "Dualidad cosmológica entre Juyá (la lluvia errante y la energía vital) y Pulowi (deidad femenina de los vientos, la sequía, las cuevas y los lugares sagrados del mar y el monte)."
     },
     {
@@ -248,6 +385,7 @@
       "pueblo": "Pueblo Kogui (Sierra Nevada de Santa Marta)",
       "tipo": "tradicion_oral",
       "verificacion": "no_verificado",
+      "fuente": "CIT / UNESCO",
       "descripcion": "Principio creador y madre espiritual de todo lo existente. Según la Ley de Origen, todo nace primero en el pensamiento (Aluna) antes de manifestarse en el mundo físico."
     },
     {
@@ -257,6 +395,7 @@
       "pueblo": "Plato, Magdalena",
       "tipo": "mito_o_leyenda",
       "verificacion": "no_verificado",
+      "fuente": "Biblioteca Nacional / Folclor del Caribe",
       "descripcion": "Leyenda ribereña sobre un hombre que, mediante pócimas, se transformaba en caimán a orillas del río Magdalena."
     },
     {
@@ -266,6 +405,7 @@
       "pueblo": "Pueblo Muisca (Altiplano Cundiboyacense)",
       "tipo": "tradicion_oral",
       "verificacion": "no_verificado",
+      "fuente": "Crónicas coloniales / Biblioteca Nacional",
       "descripcion": "Madre primordial de la humanidad muisca que emergió de la laguna de Iguaque junto a un niño, pobló la tierra y finalmente regresó al agua convertida en serpiente."
     },
     {
@@ -275,6 +415,7 @@
       "pueblo": "Pueblo Muisca (Sabana de Bogotá)",
       "tipo": "tradicion_oral",
       "verificacion": "no_verificado",
+      "fuente": "Crónicas coloniales / Biblioteca Nacional",
       "descripcion": "Maestro civilizador que enseñó el tejido, la alfarería y las normas morales, y abrió el Salto del Tequendama con su vara de oro para desaguar la sabana inundada."
     },
     {
@@ -284,6 +425,7 @@
       "pueblo": "Cuencas del Magdalena y Cauca",
       "tipo": "mito_o_leyenda",
       "verificacion": "no_verificado",
+      "fuente": "Señal Memoria / Tradición oral andina",
       "descripcion": "Espíritu guardián de los ríos, descrito como un anciano de pelo largo que habita en cuevas subacuáticas y protege las aguas."
     },
     {
@@ -293,6 +435,7 @@
       "pueblo": "Montañas y bosques de Colombia",
       "tipo": "tradicion_oral",
       "verificacion": "no_verificado",
+      "fuente": "Señal Memoria / Tradición oral andina",
       "descripcion": "Guardiana de los bosques y nacimientos de agua; simboliza el respeto ecológico y la protección de la selva frente a la tala."
     },
     {
@@ -302,6 +445,7 @@
       "pueblo": "Comunidades afrodescendientes del Pacífico",
       "tipo": "mito_o_leyenda",
       "verificacion": "no_verificado",
+      "fuente": "PCN / Tradición oral del Pacífico",
       "descripcion": "Espíritu del monte y los manglares que imita voces familiares para atraer a quienes se internan sin respeto en la selva del Pacífico."
     },
     {
@@ -311,6 +455,7 @@
       "pueblo": "Navegantes y bogas del litoral Pacífico",
       "tipo": "mito_o_leyenda",
       "verificacion": "no_verificado",
+      "fuente": "Tradición oral del litoral Pacífico",
       "descripcion": "Ánima que recorre ríos y esteros en una canoa con luz fosforescente, advirtiendo o desorientando a los navegantes nocturnos imprudentes."
     },
     {
@@ -320,7 +465,38 @@
       "pueblo": "Pueblo Emberá (Chocó y Eje Cafetero)",
       "tipo": "tradicion_oral",
       "verificacion": "no_verificado",
+      "fuente": "ONIC / Tradición oral Emberá",
       "descripcion": "Relatos sobre los jai (esencias espirituales de la selva y los animales) con los que dialoga el Jaibaná mediante cantos sagrados para sanar y equilibrar la comunidad."
+    },
+    {
+      "nombre": "Kuwei (Deidad Creadora)",
+      "etnia": "Sikuani",
+      "region": "Orinoquía",
+      "pueblo": "Pueblo Sikuani (Vichada y Meta)",
+      "tipo": "tradicion_oral",
+      "verificacion": "no_verificado",
+      "fuente": "ONIC / Tradición oral Sikuani",
+      "descripcion": "Héroe cultural y espíritu creador que dio origen al mundo, enseñó las leyes sagradas, los cantos y el respeto por la sabana y los ríos llaneros."
+    },
+    {
+      "nombre": "Florentino y el Diablo",
+      "etnia": "Tradición Llanera",
+      "region": "Orinoquía",
+      "pueblo": "Llanos Orientales (Meta, Casanare, Arauca, Vichada)",
+      "tipo": "mito_o_leyenda",
+      "verificacion": "no_verificado",
+      "fuente": "Biblioteca Nacional / Folclor Llanero",
+      "descripcion": "Relato del contrapunteo de coplas en que el jinete y coplero Florentino derrota al Diablo antes del amanecer con su ingenio y fe."
+    },
+    {
+      "nombre": "El Silbón y La Bola de Fuego",
+      "etnia": "Tradición Llanera",
+      "region": "Orinoquía",
+      "pueblo": "Sabanas y caminos nocturnos de la Orinoquía",
+      "tipo": "mito_o_leyenda",
+      "verificacion": "no_verificado",
+      "fuente": "Tradición oral de los Llanos Orientales",
+      "descripcion": "Espantos tradicionales de la sabana nocturna: el silbido engañoso del Silbón (que suena cerca cuando está lejos) y la luz errante de la Bola de Fuego."
     },
     {
       "nombre": "Yuruparí",
@@ -329,6 +505,7 @@
       "pueblo": "Pueblos del Vaupés (Amazonía)",
       "tipo": "tradicion_oral",
       "verificacion": "no_verificado",
+      "fuente": "UNESCO (2011) / OPIAC",
       "descripcion": "Complejo mítico y ritual sagrado amazónico ligado a la transmisión de las leyes ancestrales y flautas sagradas (Patrimonio UNESCO 2011)."
     },
     {
@@ -338,6 +515,7 @@
       "pueblo": "Pueblos indígenas de la Amazonía colombiana",
       "tipo": "tradicion_oral",
       "verificacion": "no_verificado",
+      "fuente": "OPIAC / Tradición oral amazónica",
       "descripcion": "Relatos sobre los protectores espirituales de los animales y plantas sagradas (coca y tabaco), que exigen permiso y reciprocidad antes de cazar o recolectar."
     }
   ]

@@ -103,7 +103,7 @@ function renderMitosPorRegion(data) {
 
   let regionActiva = 'todas';
   let textoBusqueda = '';
-  const ordenRegiones = ['Caribe', 'Andina', 'Pacífico', 'Amazonía'];
+  const ordenRegiones = ['Caribe', 'Andina', 'Pacífico', 'Orinoquía', 'Amazonía'];
 
   const pintar = () => {
     const q = textoBusqueda.trim().toLowerCase();

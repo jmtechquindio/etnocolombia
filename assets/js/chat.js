@@ -28,17 +28,40 @@ async function responderDesdeBaseInterna(pregunta) {
   const data = await obtenerBaseConocimientoChat();
 
   if (q.match(/\b(hola|buenas|saludos|hey)\b/)) {
-    return '¡Hola! Puedo darte datos verificados del DANE, MinCulturas, ICANH, Museo del Oro y UNESCO sobre pueblos indígenas, NARP, Rrom, lenguas nativas, poblamiento temprano y mitos por regiones y etnias. ¿Qué deseas consultar?';
+    return '¡Hola! Puedo darte información verificada (DANE, MinCulturas, ICANH, Museo del Oro, Artesanías de Colombia, UNESCO, ONIC, OPIAC, CRIC, PCN) sobre pueblos indígenas, NARP, Rrom, 68 lenguas nativas, oficios artesanales, poblamiento temprano y mitos por regiones (Caribe, Andina, Pacífico, Orinoquía y Amazonía).';
   }
 
   if (data) {
+    if (q.includes('fuente') || q.includes('bibliografia')) {
+      const lista = (data.metadata?.fuentes_principales || []).map((f) => `${f.sigla} (${f.bloque})`).join('; ');
+      return `Nuestras 6 fuentes principales son: ${lista}.`;
+    }
+
     if (q.includes('censo') || q.includes('cuantos') || q.includes('poblacion') || q.includes('estadistica') || q.includes('dane') || q.includes('lengua')) {
       const e = data.estadisticas_oficiales;
-      return `Según el ${e.censo}: hay ${e.pueblos_indigenas_cantidad} pueblos indígenas (${e.poblacion_indigena.toLocaleString('es-CO')} personas, ${e.porcentaje_indigena}), ${e.poblacion_narp_estimada.toLocaleString('es-CO')} personas NARP (${e.porcentaje_narp}) y ${e.poblacion_rrom.toLocaleString('es-CO')} personas del pueblo Rrom. Además, en Colombia se hablan ${e.lenguas_nativas_total} lenguas nativas (${e.lenguas_indigenas} indígenas, ${e.lenguas_criollas} criollas y ${e.lengua_romani} romaní).`;
+      return `Según el ${e.censo}: hay ${e.pueblos_indigenas_cantidad} pueblos indígenas (${e.poblacion_indigena.toLocaleString('es-CO')} personas, ${e.porcentaje_indigena}), ${e.poblacion_narp_estimada.toLocaleString('es-CO')} personas NARP (${e.porcentaje_narp}) y ${e.poblacion_rrom.toLocaleString('es-CO')} personas del pueblo Rrom. En Colombia se hablan ${e.lenguas_nativas_total} lenguas nativas (${e.lenguas_indigenas} indígenas, ${e.lenguas_criollas} criollas y ${e.lengua_romani} romaní). [Fuente: ${e.fuente} · Estado: ${e.estado}]`;
+    }
+
+    for (const org of data.organizaciones_y_territorios || []) {
+      const sigNorm = normalizarTexto(org.sigla);
+      if (sigNorm.split(/\s+/).some((w) => w.length > 2 && q.includes(w)) || q.includes('resguardo') || q.includes('consejo comunitario')) {
+        if (q.includes(sigNorm) || (org.sigla.includes('Resguardos') && (q.includes('resguardo') || q.includes('consejo comunitario')))) {
+          return `${org.nombre} (${org.ambito}): ${org.rol} [Fuente: ${org.fuente} · Estado: ${org.estado}]`;
+        }
+      }
+    }
+
+    for (const arte of data.artes_y_oficios || []) {
+      const palabras = normalizarTexto(arte.nombre).split(/\s+/).filter((w) => w.length > 4);
+      if (palabras.some((w) => q.includes(w)) || q.includes('mopa') || q.includes('chamba') || q.includes('werregue') || q.includes('vueltiao')) {
+        if (palabras.some((w) => q.includes(w))) {
+          return `${arte.nombre} (${arte.region}): ${arte.tecnica} ${arte.reconocimiento} [Fuente: ${arte.fuente}]`;
+        }
+      }
     }
 
     if (q.includes('mito') || q.includes('leyenda')) {
-      for (const reg of ['caribe', 'andina', 'pacifico', 'amazonia']) {
+      for (const reg of ['caribe', 'andina', 'pacifico', 'orinoquia', 'amazonia']) {
         if (q.includes(reg)) {
           const lista = (data.mitos_y_tradicion_oral || []).filter((m) => normalizarTexto(m.region) === reg);
           if (lista.length) {
@@ -51,16 +74,14 @@ async function responderDesdeBaseInterna(pregunta) {
     for (const m of data.mitos_y_tradicion_oral || []) {
       const palabras = normalizarTexto(m.nombre).split(/\s+/).filter((w) => w.length > 3);
       if (palabras.some((w) => q.includes(w)) || q.includes(normalizarTexto(m.etnia).split(' ')[0])) {
-        return `${m.nombre} (${m.etnia} · Región ${m.region}): ${m.descripcion}`;
+        return `${m.nombre} (${m.etnia} · Región ${m.region}): ${m.descripcion} [Tipo: ${m.tipo.replace('_', ' ')} · Fuente: ${m.fuente}]`;
       }
     }
 
     for (const c of data.culturas_museo_oro || []) {
       const nombreNorm = normalizarTexto(c.cultura).split(' ')[0];
-      if (q.includes(nombreNorm) || q.includes('museo del oro') || q.includes('orfebreria')) {
-        if (q.includes(nombreNorm)) {
-          return `Cultura ${c.cultura} (${c.region}): ${c.emblema}. [Fuente: ${c.fuente}]`;
-        }
+      if (q.includes(nombreNorm)) {
+        return `Cultura ${c.cultura} (${c.region}): ${c.emblema}. [Fuente: ${c.fuente}]`;
       }
     }
 
@@ -70,16 +91,17 @@ async function responderDesdeBaseInterna(pregunta) {
     }
 
     for (const p of data.pueblos_y_culturas || []) {
-      const nombreNorm = normalizarTexto(p.nombre).split(' ')[0];
-      if (q.includes(nombreNorm) || q.includes(normalizarTexto(p.region).split(',')[0])) {
-        return `${p.nombre} (${p.categoria} · ${p.region}): Lengua: ${p.lengua}. ${p.saberes} [Fuente: ${p.fuente}]`;
+      const nombreNorm = normalizarTexto(p.nombre).replace("'", '').split(' ')[0];
+      const qSinComilla = q.replace("'", '');
+      if (qSinComilla.includes(nombreNorm) || q.includes(normalizarTexto(p.region).split(',')[0])) {
+        return `${p.nombre} (${p.categoria} · ${p.region}): Lengua: ${p.lengua}. ${p.saberes} [Fuente: ${p.fuente} · Estado: ${p.estado}]`;
       }
     }
 
     for (const a of data.arqueologia_y_poblamiento || []) {
       const palabras = normalizarTexto(a.nombre).split(/\s+/).filter((w) => w.length > 4);
       if (palabras.some((w) => q.includes(w))) {
-        return `${a.nombre} (${a.sitio}, ${a.anosAprox}): ${a.descripcion} Evidencia: ${a.evidencia}. [Fuente: ${a.fuente}]`;
+        return `${a.nombre} (${a.sitio}, ${a.anosAprox}): ${a.descripcion} Evidencia: ${a.evidencia}. [Fuente: ${a.fuente} · Estado: ${a.estado}]`;
       }
     }
 
@@ -90,7 +112,7 @@ async function responderDesdeBaseInterna(pregunta) {
     }
   }
 
-  return 'Puedo responder usando nuestra base de conocimiento interna sobre cifras del DANE, las 68 lenguas nativas, pueblos (Wayuu, Zenú, Nasa, Pastos, Emberá, Arhuaco, Kogui, Palenquero, Raizal, Rrom), Museo del Oro, arqueología (Chiribiquete, Pubenza, El Abra, Tibitó, Tequendama, San Jacinto 1, Puerto Hormiga, San Agustín, Tierradentro) y mitos por región (Caribe, Andina, Pacífico y Amazonía).';
+  return 'Puedo responder sobre cifras del DANE, las 68 lenguas nativas, organizaciones (ONIC, OPIAC, CRIC, PCN), oficios (Mopa-Mopa, La Chamba, Werregue, Caña flecha), pueblos (Wayuu, Zenú, Nasa, Pastos, Emberá, Arhuaco, Kogui, Sikuani, U\'wa, Nukak, Palenquero, Raizal, Rrom), Museo del Oro, arqueología y mitos de Caribe, Andina, Pacífico, Orinoquía y Amazonía.';
 }
 
 function esEntornoLocal() {
