@@ -72,6 +72,27 @@ function renderHallazgos(data) {
   }).join('');
 }
 
+function renderMegafauna(data) {
+  const contenedor = document.getElementById('megafauna-grid');
+  if (!contenedor || !data?.megafauna_colombia) return;
+
+  contenedor.innerHTML = data.megafauna_colombia.map((m) => {
+    const badge = badgeEstado(m.estado);
+    return `
+      <article class="card">
+        <h3>${m.grupo}</h3>
+        <p><strong>Especies / Registro:</strong> ${m.especies}</p>
+        <p><strong>Regiones:</strong> ${m.regiones}</p>
+        <p>${m.aclaracion}</p>
+        <div class="card-badges">
+          <span class="badge ${badge.clase}">${badge.texto}</span>
+          <span class="source-tag">${m.fuente}</span>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
 function crearTarjetaMito(m) {
   const est = badgeEstado(m.verificacion);
   const tip = badgeTipo(m.tipo);
@@ -198,6 +219,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const data = await cargarConocimiento();
   if (data) {
     renderHallazgos(data);
+    renderMegafauna(data);
     renderMitosHome(data);
     renderMitosPorRegion(data);
   }

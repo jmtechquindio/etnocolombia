@@ -1,13 +1,13 @@
 {
   "metadata": {
     "nombre": "Base Interna de Conocimiento - Etnocolombia",
-    "version": "4.0.0",
+    "version": "5.0.0",
     "ultima_actualizacion": "2027-01-01",
     "idioma": "es-CO",
-    "descripcion": "Base de conocimiento estructurada a partir de 6 bloques de fuentes institucionales y comunitarias: DANE/MinInterior/ANT, ICANH/Museo del Oro, MinCulturas/ICC, UNESCO/Artesanías de Colombia, Biblioteca Nacional/Señal Memoria y ONIC/OPIAC/CRIC/CIT/PCN.",
+    "descripcion": "Base de conocimiento estructurada a partir de fuentes institucionales y comunitarias: DANE/MinInterior/ANT, ICANH/SGC/Museo del Oro, MinCulturas/ICC, UNESCO/Artesanías de Colombia, Biblioteca Nacional/Señal Memoria y ONIC/OPIAC/CRIC/CIT/PCN.",
     "fuentes_principales": [
       { "bloque": "Demografía y Territorios", "sigla": "DANE / MinInterior / ANT", "nombre": "DANE CNPV 2018, Ministerio del Interior y Agencia Nacional de Tierras", "url": "https://www.dane.gov.co" },
-      { "bloque": "Arqueología y Poblamiento", "sigla": "ICANH / Banrep", "nombre": "Instituto Colombiano de Antropología e Historia y Museo del Oro (Banco de la República)", "url": "https://www.icanh.gov.co" },
+      { "bloque": "Arqueología y Paleontología", "sigla": "ICANH / SGC / Banrep", "nombre": "Instituto Colombiano de Antropología e Historia, Servicio Geológico Colombiano y Museo del Oro", "url": "https://www.icanh.gov.co" },
       { "bloque": "Lenguas Nativas", "sigla": "MinCulturas / ICC", "nombre": "Ministerio de las Culturas (Ley 1381/2010) e Instituto Caro y Cuervo", "url": "https://www.caroycuervo.gov.co" },
       { "bloque": "Patrimonio y Oficios", "sigla": "UNESCO / Artesanías de Colombia", "nombre": "Listas de Patrimonio UNESCO y Artesanías de Colombia (PES y Denominaciones de Origen)", "url": "https://whc.unesco.org" },
       { "bloque": "Tradición Oral y Memoria", "sigla": "BNC / Señal Memoria", "nombre": "Biblioteca Nacional de Colombia, Señal Memoria (RTVC) y Archivo General de la Nación", "url": "https://www.bibliotecanacional.gov.co" },
@@ -327,6 +327,36 @@
       "fuente": "ICANH"
     },
     {
+      "nombre": "La Morena (Valle del Porce)",
+      "sitio": "Valle medio del río Porce, Antioquia",
+      "anosAprox": "10.000 - 9.000",
+      "evidencia": "Lascas, hachas, azadas y bases de molienda",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "descripcion": "Ocupación temprana en bosque húmedo premontano estudiada por Francisco Javier Aceituno y Nicolás Loaiza; evidencia manejo temprano del bosque y horticultura.",
+      "fuente": "ICANH / SciELO"
+    },
+    {
+      "nombre": "Salento 24 y Cauca Medio",
+      "sitio": "Salento, Quindío (Eje Cafetero)",
+      "anosAprox": "9.680 ± 100",
+      "evidencia": "Herramientas líticas y puntas de proyectil bajo cenizas volcánicas",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "descripcion": "Evidencia de cazadores-recolectores tempranos en la Cordillera Central. El Museo del Oro Quimbaya (Armenia) contextualiza el Periodo Arcaico (~9000 a. C.) y conserva registros históricos de megafauna local.",
+      "fuente": "ICANH / Museo del Oro Quimbaya"
+    },
+    {
+      "nombre": "Sauzalito (Región Calima)",
+      "sitio": "Curso alto del río Calima, Valle del Cauca",
+      "anosAprox": "9.700 - 9.300",
+      "evidencia": "Herramientas líticas unifaciales de cazadores-recolectores",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "descripcion": "Sitio al aire libre del Holoceno Temprano (~7.720–7.350 a. C.) investigado por Héctor Salgado López en la Cordillera Occidental.",
+      "fuente": "ICANH / SciELO"
+    },
+    {
       "nombre": "San Jacinto 1",
       "sitio": "Serranía de San Jacinto, Bolívar (Caribe)",
       "anosAprox": "5.940 - 5.190 (sin calibrar)",
@@ -365,6 +395,35 @@
       "estado": "verificado",
       "descripcion": "Patrimonio Mundial UNESCO (1995). Cámaras funerarias monumentales excavadas en roca volcánica con decoración geométrica.",
       "fuente": "UNESCO / ICANH"
+    }
+  ],
+  "megafauna_colombia": [
+    {
+      "grupo": "Mastodontes Sudamericanos (NO Mamuts)",
+      "especies": "Haplomastodon / Notiomastodon platensis y Cuvieronius hyodon",
+      "regiones": "Sabana de Bogotá (Tibitó, Mosquera), Valle del Magdalena (Pubenza), Hoya del Quindío / Cauca Medio",
+      "aclaracion": "En Colombia y Suramérica no habitaron mamuts lanudos (Mammuthus, propios de Norteamérica y Eurasia), sino gonfoterios o mastodontes sudamericanos adaptados tanto a valles cálidos como a zonas andinas.",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "SGC (Servicio Geológico Colombiano) / ICANH"
+    },
+    {
+      "grupo": "Perezosos Gigantes y Fauna Asociada",
+      "especies": "Eremotherium (perezoso gigante), Equus (Amerhippus) (caballo americano), gliptodontes y Smilodon",
+      "regiones": "Sabana de Bogotá (Tibitó, Mosquera, Checua), Valle del Magdalena y Amazonía (La Lindosa)",
+      "aclaracion": "Coexistieron con los primeros pobladores humanos durante la transición Pleistoceno–Holoceno (~12.600 a 11.000 años AP).",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "SGC / ICANH / SciELO"
+    },
+    {
+      "grupo": "Registros Regionales (Quindío y Museo del Oro Quimbaya)",
+      "especies": "Megafauna pleistocénica y herramientas líticas del Periodo Arcaico (~9000 a. C.)",
+      "regiones": "Armenia, Salento y cuenca del Cauca Medio",
+      "aclaracion": "El Museo del Oro Quimbaya (Armenia) presenta el poblamiento arcaico (~9000 a. C.) con puntas de proyectil y ha resguardado históricamente registros fósiles de megafauna regional reportados en literatura científica.",
+      "tipo": "hecho_documentado",
+      "estado": "verificado",
+      "fuente": "Museo del Oro Quimbaya / SciELO Colombia"
     }
   ],
   "mitos_y_tradicion_oral": [

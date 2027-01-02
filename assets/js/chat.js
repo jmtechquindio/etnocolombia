@@ -42,6 +42,11 @@ async function responderDesdeBaseInterna(pregunta) {
       return `Según el ${e.censo}: hay ${e.pueblos_indigenas_cantidad} pueblos indígenas (${e.poblacion_indigena.toLocaleString('es-CO')} personas, ${e.porcentaje_indigena}), ${e.poblacion_narp_estimada.toLocaleString('es-CO')} personas NARP (${e.porcentaje_narp}) y ${e.poblacion_rrom.toLocaleString('es-CO')} personas del pueblo Rrom. En Colombia se hablan ${e.lenguas_nativas_total} lenguas nativas (${e.lenguas_indigenas} indígenas, ${e.lenguas_criollas} criollas y ${e.lengua_romani} romaní). [Fuente: ${e.fuente} · Estado: ${e.estado}]`;
     }
 
+    if (q.includes('mamut') || q.includes('mammuth') || q.includes('mastodonte') || q.includes('megafauna') || q.includes('haplomastodon') || q.includes('cuvieronius')) {
+      const lista = (data.megafauna_colombia || []).map((m) => `${m.grupo}: ${m.aclaracion} [${m.fuente}]`).join(' | ');
+      return `Sobre megafauna en Colombia: ${lista}`;
+    }
+
     for (const org of data.organizaciones_y_territorios || []) {
       const sigNorm = normalizarTexto(org.sigla);
       if (sigNorm.split(/\s+/).some((w) => w.length > 2 && q.includes(w)) || q.includes('resguardo') || q.includes('consejo comunitario')) {
